@@ -1,4 +1,4 @@
-import DotMatrixCursor from "@/components/ui/dot-matrix-cursor";
+import MagneticCursor from "@/components/ui/magnetic-cursor";
 import FloatingDotsCta from "@/components/ui/floating-dots-cta";
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
@@ -85,7 +85,8 @@ function Hero() {
     </section>
   </main></>;
 }
-createRoot(document.getElementById('root')).render(<><Hero/><DotMatrixCursor/></>);
+createRoot(document.getElementById('root')).render(<><Hero/><MagneticCursor/></>);
+
 
 
 

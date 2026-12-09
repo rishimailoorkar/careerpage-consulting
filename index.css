@@ -58,3 +58,15 @@ body { font-family: Inter, sans-serif; }
   .fdc-button *, .fdc-button::before { animation: none !important; transition: none }
 }
 @media (forced-colors: active) { .job-gradient { color: CanvasText } }
+.magnetic-layer {
+  position: fixed; inset: 0; z-index: 100; pointer-events: none;
+  mix-blend-mode: difference; overflow: hidden;
+}
+.magnetic-layer span, .magnetic-layer i {
+  position: absolute; top: 0; left: 0; border-radius: 999px; background: white;
+}
+.magnetic-layer span { will-change: transform; }
+.magnetic-layer i { width: 4px; height: 4px; }
+@media (any-pointer: fine) and (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html.magnetic-active, html.magnetic-active * { cursor: none !important }
+}
