@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { font-family: Inter, sans-serif; }
+@keyframes fadeInUp { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:translateY(0) } }
+@keyframes fadeInOverlay { from {opacity:0} to {opacity:1} }
+@keyframes fadeInDialog { from {opacity:0} to {opacity:1} }
+.animate-fade-in-up { animation:fadeInUp .6s ease-out forwards }
+.animate-fade-in-overlay { animation:fadeInOverlay .4s ease-out forwards }
+.animate-slide-up-overlay { transform:translate(-50%,-50%); animation:fadeInDialog .5s ease-out forwards }
+:focus-visible { outline:2px solid #006cd2; outline-offset:3px }
+@media(prefers-reduced-motion:reduce) {
+  .animate-fade-in-up,.animate-fade-in-overlay,.animate-slide-up-overlay { animation:none; opacity:1!important }
+}
+.job-gradient {
+  background: linear-gradient(90deg, #12449e, #1477d8 58%, #388ddd);
+  background-clip: text;
+  color: transparent;
+}
+.recruit-gradient, .fdc-button::before {
+  background-image: linear-gradient(108deg, #092d81, #0857c0 55%, #0071c4);
+}
+.fdc-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: .75rem 2rem; border-radius: 999px;
+  background: #080808; color: white; font-weight: 500;
+}
+.fdc-button::before, .fdc-points {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  transition: opacity .26s ease; pointer-events: none;
+}
+.fdc-button:is(:hover,:focus-visible)::before,
+.fdc-button:is(:hover,:focus-visible) .fdc-points { opacity: 1 }
+.fdc-points i {
+  position: absolute; bottom: -4px; width: 3px; height: 3px;
+  border-radius: 50%; background: #c8eaff;
+}
+.fdc-button:is(:hover,:focus-visible) .fdc-points i {
+  animation: fdc-floating-points 1.7s linear infinite;
+  animation-delay: calc(var(--i) * -.31s);
+}
+.fdc-inner { position: relative; display: inline-flex; align-items: center; transition: transform .25s }
+.fdc-icon { position: absolute; left: calc(100% + 7px); opacity: 0; transition: opacity .22s }
+.fdc-button:is(:hover,:focus-visible) .fdc-inner { transform: translateX(-10px) }
+.fdc-button:is(:hover,:focus-visible) .fdc-icon { opacity: 1 }
+.fdc-button:is(:hover,:focus-visible) .fdc-icon path { animation: fdc-dash .5s ease-out both }
+@keyframes fdc-floating-points {
+  0% { transform: translateY(0) } 85% { opacity: 0 }
+  100% { transform: translateY(-55px); opacity: 0 }
+}
+@keyframes fdc-dash {
+  0% { stroke-dasharray: 0 20; stroke-dashoffset: 0 }
+  50% { stroke-dasharray: 10 10; stroke-dashoffset: -5 }
+  100% { stroke-dasharray: 20 0; stroke-dashoffset: -10 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fdc-button *, .fdc-button::before { animation: none !important; transition: none }
+}
+@media (forced-colors: active) { .job-gradient { color: CanvasText } }

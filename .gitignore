@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env*
+!.env.example
+Onest/
+Careerpage_Creative_Concept.pdf
+Careerpage_Website_Content.pdf
+Careerpage_Website_Content.md
