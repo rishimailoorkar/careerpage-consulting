@@ -14,7 +14,7 @@ export default function MagneticCursor() {
       frame = 0;
       visible = false;
       root.hidden = true;
-      document.documentElement.classList.remove("magnetic-active");
+
       for (const particle of root.querySelectorAll("i")) particle.remove();
     }
     function tick(now: number) {
@@ -40,8 +40,9 @@ export default function MagneticCursor() {
       const unsettled = Math.abs(goalX-x)+Math.abs(goalY-y)+Math.abs(goalWidth-width)+Math.abs(goalHeight-height)+Math.hypot(vx,vy) > .15;
       frame = unsettled ? requestAnimationFrame(tick) : 0;
     }
+    const nativeTarget = (e: PointerEvent) => e.target instanceof Element && e.target.closest("[data-native-cursor]");
     function move(e: PointerEvent) {
-      if (!media.matches || e.pointerType !== "mouse") { if (visible) stop(); return; }
+      if (!media.matches || e.pointerType !== "mouse" || nativeTarget(e)) { if (visible) stop(); return; }
       const target = e.target instanceof Element ? e.target.closest("a[href],button:not(:disabled)") : null;
       const box = target?.getBoundingClientRect();
       goalX = box ? box.left + box.width / 2 + (e.clientX-box.left-box.width/2)*.18 : e.clientX;
@@ -51,12 +52,12 @@ export default function MagneticCursor() {
       if (!visible) {
         visible = true; x = e.clientX; y = e.clientY; width = height = 12; vx = vy = 0;
         root.hidden = false;
-        document.documentElement.classList.add("magnetic-active");
+
       }
       if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
     }
     function burst(e: PointerEvent) {
-      if (!visible || !media.matches || e.pointerType !== "mouse" || e.button !== 0) return;
+      if (nativeTarget(e) || !visible || !media.matches || e.pointerType !== "mouse" || e.button !== 0) return;
       for (let i = 0; i < 8; i++) {
         const particle = document.createElement("i");
         particle.style.left = e.clientX + "px";
@@ -83,3 +84,4 @@ export default function MagneticCursor() {
   }, []);
   return <div ref={layer} className="magnetic-layer" hidden aria-hidden="true"><span /></div>;
 }
+

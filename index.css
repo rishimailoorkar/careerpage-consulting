@@ -67,6 +67,5 @@ body { font-family: Inter, sans-serif; }
 }
 .magnetic-layer span { will-change: transform; }
 .magnetic-layer i { width: 4px; height: 4px; }
-@media (any-pointer: fine) and (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  html.magnetic-active, html.magnetic-active * { cursor: none !important }
-}
+
+

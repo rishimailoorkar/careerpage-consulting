@@ -1,5 +1,4 @@
 import MagneticCursor from "@/components/ui/magnetic-cursor";
-import FloatingDotsCta from "@/components/ui/floating-dots-cta";
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Star, BarChart3, BookOpen, Users, Rocket, Check, X, Menu, Landmark, Factory, ChartNoAxesCombined, Laptop, ChefHat, ShoppingCart} from 'lucide-react';
@@ -68,7 +67,7 @@ function Hero() {
     <div style={delay(.2)} className="animate-fade-in-up inline-flex items-center gap-2 mb-8 text-sm font-medium"><span className="w-6 h-6 rounded border border-gray-300 grid place-items-center"><Star size={14} fill="black"/></span>Careers &amp; Recruitment</div>
     <h1 style={delay(.3)} className="animate-fade-in-up text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-normal leading-[1.1] tracking-tight mb-5">Build a better resume.<br/><span className="job-gradient">Find your next job.</span></h1>
     <p style={delay(.4)} className="animate-fade-in-up text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Career opportunities, AI-assisted resume building and recruitment solutions.</p>
-    <FloatingDotsCta style={delay(.5)} className="animate-fade-in-up mb-12" href={jobs} label="Explore Jobs" />
+    <a data-native-cursor="" style={delay(.5)} className={pill+" animate-fade-in-up mb-12 px-8 py-3"} href={jobs}>Explore Jobs</a>
     <div><div role="group" aria-label="Hiring pipeline stages" style={delay(.6)} onFocus={()=>setFocused(true)} onBlur={e=>setFocused(e.currentTarget.contains(e.relatedTarget))} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} className="animate-fade-in-up inline-grid grid-cols-2 md:inline-flex items-center bg-gray-100 rounded-lg p-1 mb-7">
     {stages.map(([name,Icon],i)=><React.Fragment key={name}>{i>0&&<span aria-hidden="true" className="hidden md:block w-px h-5 bg-gray-300"/>}<button aria-pressed={active===i} onClick={()=>select(i)} className={'flex items-center justify-center gap-2 px-5 py-2 rounded-md text-sm '+(active===i?'bg-white text-black shadow-sm':'text-gray-600')}><Icon size={17}/>{name}</button></React.Fragment>)}</div></div>
     <section aria-label="Hiring pipeline preview" style={delay(.7)} className="animate-fade-in-up relative rounded-3xl overflow-hidden h-[400px] md:h-[500px]"><video ref={video} src="stellar-hero.mp4" autoPlay={!reduced} loop muted playsInline className="w-full h-full object-cover" aria-hidden="true"/>{visible&&<Pipeline key={active} active={active} close={()=>setVisible(false)}/>}</section>
@@ -86,6 +85,7 @@ function Hero() {
   </main></>;
 }
 createRoot(document.getElementById('root')).render(<><Hero/><MagneticCursor/></>);
+
 
 
 
