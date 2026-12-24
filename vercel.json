@@ -4,6 +4,6 @@
     { "source": "/:path*/main.js", "destination": "/main.js" },
     { "source": "/:path*/stellar-hero.mp4", "destination": "/stellar-hero.mp4" },
     { "source": "/:path*/careerpage-logo.png", "destination": "/careerpage-logo.png" },
-    { "source": "/((?!styles\\.css|main\\.js|stellar-hero\\.mp4|careerpage-logo\\.png).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|styles\\.css|main\\.js|stellar-hero\\.mp4|careerpage-logo\\.png).*)", "destination": "/index.html" }
   ]
 }

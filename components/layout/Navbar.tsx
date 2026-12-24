@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { List, Star, X } from '@phosphor-icons/react';
+import { List, X } from '@phosphor-icons/react';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -51,8 +51,7 @@ export default function Navbar() {
         data-cursor-pill=""
         className="inline-flex items-center gap-2 font-semibold text-lg tracking-tight"
       >
-        <Star size={20} weight="fill" />
-        Careerpage Consulting
+        <img src="/assets/careerpage.svg" className="w-36 lg:w-44" alt="CareerPage Consulting" />
       </Link>
 
       <nav aria-label="Primary" className="hidden md:flex gap-8">

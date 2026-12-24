@@ -1,4 +1,5 @@
 import FloatingDotsCta from "@/components/ui/floating-dots-cta";
+import Footer from "@/components/layout/Footer";
 import { Spotlight } from "@/components/ui/spotlight";
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
@@ -26,7 +27,7 @@ function Navigation() {
   const [open,setOpen] = useState(false);
   const items = links.map(([label,url])=><a className="text-sm text-gray-700 hover:text-black" key={label} href={url}>{label}</a>);
   return <header style={delay(.1)} className="animate-fade-in-up relative z-10 max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-2">
-    <a href={links[0][1]} className="inline-flex items-center gap-2 font-semibold text-lg tracking-tight"><Star size={20} fill="black"/>Careerpage Consulting</a>
+    <a href={links[0][1]} className="inline-flex items-center gap-2 font-semibold text-lg tracking-tight"><img src="./assets/careerpage.svg" className="w-36 lg:w-44" alt="CareerPage Consulting" /></a>
     <nav aria-label="Primary" className="hidden md:flex gap-8">{items}</nav>
     <div className="flex items-center gap-4 sm:gap-6"><a className="hidden sm:inline text-sm" href="https://resume.careerpageconsulting.com/login">Login</a><a className={pill+' recruit-gradient px-4 py-2.5 text-sm'} href="https://recruitintell.com/">RecruitIntell</a>
     <button className="md:hidden" aria-controls="mobile-nav" aria-expanded={open} aria-label="Navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div>
@@ -112,7 +113,7 @@ function Hero() {
         ))}
       </ul>
     </section>
-  </main></>;
+  </main><Footer/></>;
 }
 createRoot(document.getElementById('root')).render(<Hero/>);
 
