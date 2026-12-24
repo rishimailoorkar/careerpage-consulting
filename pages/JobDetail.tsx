@@ -126,7 +126,7 @@ export default function JobDetail() {
             {job.department}
           </span>
           <span className="text-xs text-gray-500">
-            Req {job.id} · Posted {job.postedAgo}
+            Posted {job.postedAgo}
           </span>
         </div>
 
@@ -265,7 +265,6 @@ export default function JobDetail() {
             </h2>
             <dl className="text-sm">
               {[
-                ['Requisition ID', job.id],
                 ['Vertical', job.department],
                 ['Location', job.location],
                 ['Work Mode', job.workMode],

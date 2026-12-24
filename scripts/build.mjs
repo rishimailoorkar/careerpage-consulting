@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import esbuild from 'esbuild';
@@ -20,3 +21,19 @@ execFileSync(
   [tailwindCli, '-i', path.join('styles', 'pages.css'), '-o', 'styles.css', '--minify'],
   { cwd: rootDir, stdio: 'inherit' }
 );
+
+const distDir = path.join(rootDir, 'dist');
+const STATIC_ASSETS = [
+  'index.html',
+  'main.js',
+  'styles.css',
+  'stellar-hero.mp4',
+  'careerpage-logo.png',
+];
+
+fs.rmSync(distDir, { recursive: true, force: true });
+fs.mkdirSync(distDir, { recursive: true });
+for (const file of STATIC_ASSETS) {
+  fs.copyFileSync(path.join(rootDir, file), path.join(distDir, file));
+}
+fs.cpSync(path.join(rootDir, 'assets'), path.join(distDir, 'assets'), { recursive: true });

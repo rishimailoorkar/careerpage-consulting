@@ -55,13 +55,10 @@ export default function JobApply() {
         <div aria-hidden="true" className="h-1.5 w-full recruit-gradient" />
 
         <div className="p-6 sm:p-8 md:p-10">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-6">
+          <div className="mb-8 border-b border-gray-100 pb-6">
             <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-black">
               Job <span className="job-gradient">Application</span>
             </h1>
-            <span className="rounded-full border border-blue-100 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-800">
-              Req {job.id}
-            </span>
           </div>
           <ApplyForm job={job} />
         </div>
