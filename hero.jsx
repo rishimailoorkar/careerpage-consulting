@@ -2,7 +2,7 @@ import FloatingDotsCta from "@/components/ui/floating-dots-cta";
 import MagneticCursor from "@/components/ui/magnetic-cursor";
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Star, BarChart3, BookOpen, Users, Rocket, Check, X, Menu, Landmark, Factory, ChartNoAxesCombined, Laptop, ChefHat, ShoppingCart} from 'lucide-react';
+import {Star, Search, ClipboardCheck, CalendarCheck, FileCheck2, X, Menu, Landmark, Factory, ChartNoAxesCombined, Laptop, ChefHat, ShoppingCart} from 'lucide-react';
 
 const jobs = 'https://careerpageconsulting.com/jobs/';
 const links = [['Home','https://careerpageconsulting.com/'],['Find Jobs',jobs],['Build Resume','https://resume.careerpageconsulting.com/'],['About','https://careerpageconsulting.com/about/']];
@@ -15,10 +15,10 @@ const industries = [
   [ShoppingCart, 'Retail and Fast-Moving Consumer Goods']
 ];
 const stages = [
-  ['Source',BarChart3,'Profiles shortlisted',128,136],
-  ['Screen',BookOpen,'Candidates screened',84,96],
-  ['Interview',Users,'Interviews completed',48,52],
-  ['Hire',Rocket,'Offers closed',12,52]
+  ['Source', Search, 'Talent sourcing', 'Profiles shortlisted', 128, 136, '#1769ca'],
+  ['Screen', ClipboardCheck, 'Candidate screening', 'Candidates screened', 84, 96, '#0e8290'],
+  ['Interview', CalendarCheck, 'Interview progress', 'Interviews completed', 48, 52, '#d56618'],
+  ['Hire', FileCheck2, 'Offer management', 'Offers closed', 12, 52, '#149451']
 ];
 const delay = seconds => ({opacity:0,animationDelay:seconds+'s'});
 const pill = 'inline-flex items-center justify-center rounded-full bg-black text-white font-medium transition-colors hover:bg-gray-800';
@@ -33,14 +33,43 @@ function Navigation() {
     {open && <nav id="mobile-nav" aria-label="Mobile" className="md:hidden absolute top-full inset-x-4 p-5 grid gap-4 bg-white rounded-xl shadow-lg">{items}<a href="https://resume.careerpageconsulting.com/login">Login</a></nav>}
   </header>;
 }
-function Pipeline({active,close}) {
-  const [, , , current,total] = stages[active];
-  return <div className="absolute inset-0 animate-fade-in-overlay"><article className="animate-slide-up-overlay absolute left-1/2 top-1/2 w-[calc(100%-2rem)] max-w-[410px] rounded-2xl bg-white/95 shadow-lg px-6 py-5 text-left text-slate-900">
-    <div className="flex justify-between items-center"><h2 className="font-semibold text-xl tracking-tight">Hiring Pipeline</h2><button aria-label="Dismiss hiring pipeline" onClick={close}><X size={18} className="text-gray-500"/></button></div>
-    <div className="flex items-center gap-4 my-4"><span className="rounded-full bg-green-600 p-2 text-white"><Check size={22}/></span><div><h3 className="font-semibold">Hiring on track</h3><p className="text-sm text-gray-600">48/52 roles progressing</p></div></div>
-    <dl>{stages.map(([name,,label,n,d],i)=><div key={name} className={'flex items-center justify-between py-1.5 text-sm '+(active===i?'font-semibold':'')}><dt className="flex items-center gap-3"><span className={'w-2.5 h-2.5 rounded-full '+(i===3?'bg-gray-300':'bg-green-500')}/>{label}</dt><dd>{n}/{d}</dd></div>)}</dl>
-    <div className="mt-3 border-t pt-4 flex items-center gap-5"><div className="h-2.5 flex-1 bg-gray-200 rounded-full overflow-hidden"><div className="h-full rounded-full bg-green-600" style={{width:(100*current/total)+'%'}}/></div><span className="text-sm text-gray-600">{current}/{total}</span></div>
-  </article></div>;
+function Pipeline({active, close}) {
+  const [stage, Icon, title, metric, count, total, color] = stages[active];
+  const percent = Math.round(count / total * 100);
+  const remaining = total - count;
+  return <div className="absolute inset-0 animate-fade-in-overlay">
+    <article aria-label={title} className="animate-slide-up-overlay absolute left-1/2 top-1/2 w-[calc(100%-2rem)] max-w-[410px] rounded-2xl bg-white/95 shadow-lg p-5 sm:p-7 text-left text-slate-900">
+      <div className="flex items-center gap-3">
+        <Icon size={23} color={color} className="shrink-0"/>
+        <h2 className="flex-1 text-lg font-semibold tracking-tight">{title}</h2>
+        <button aria-label="Dismiss preview" onClick={close}><X size={18} className="text-gray-500"/></button>
+      </div>
+      <div className="my-6 flex items-center justify-between gap-3">
+        <div>
+          <strong className="text-4xl font-semibold tracking-tight">{count}</strong>
+          <span className="text-gray-500"> / {total}</span>
+          <p className="text-sm text-gray-600 mt-1">{metric}</p>
+        </div>
+        {stage === 'Screen' ? <div className="rounded-full p-2" style={{background:'conic-gradient('+color+' '+percent+'%, #e5e7eb 0)'}}>
+          <span className="grid place-items-center bg-white rounded-full w-14 h-14 font-semibold">{percent}%</span>
+        </div> : <strong style={{color}} className="text-2xl">{percent}%</strong>}
+      </div>
+      <div>
+        {stage === 'Source' && <div className="h-3 rounded-full bg-gray-200 overflow-hidden"><div className="h-full rounded-full" style={{width:percent+'%', background:color}}/></div>}
+        {stage === 'Screen' && <div className="flex justify-between text-sm"><span>Candidates to screen</span><span>{remaining} remaining</span></div>}
+        {stage === 'Interview' && <div className="grid gap-1" style={{gridTemplateColumns:'repeat(13,1fr)'}}>
+          {Array.from({length:total},(_,i)=><span key={i} className="h-2.5 rounded-sm" style={{background:i<count?color:'#e5e7eb'}}/>)}
+        </div>}
+        {stage === 'Hire' && <div className="flex gap-1">
+          {Array.from({length:total},(_,i)=><span key={i} className="h-7 flex-1 rounded-sm" style={{background:i<count?color:'#e5e7eb'}}/>)}
+        </div>}
+      </div>
+      <div className="flex justify-between gap-2 mt-5 pt-4 border-t text-sm text-gray-600">
+        <span>{{Source:'Outside shortlist', Screen:'Screening progress', Interview:'Interviews remaining', Hire:'Open offers'}[stage]}</span>
+        <strong className="text-slate-900">{stage === 'Screen' ? count+' of '+total : remaining}</strong>
+      </div>
+    </article>
+  </div>;
 }
 function Hero() {
   const [active,setActive]=useState(2);
@@ -86,6 +115,7 @@ function Hero() {
   </main></>;
 }
 createRoot(document.getElementById('root')).render(<><Hero/><MagneticCursor/></>);
+
 
 
 
