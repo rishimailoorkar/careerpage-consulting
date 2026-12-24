@@ -8,10 +8,10 @@ const maps = 'https://www.google.com/maps/search/?api=1&query=' +
   encodeURIComponent('Clayworks Create Campus, 11KM, Bannerghatta Rd, Arekere, Bengaluru 560076');
 const shareUrl = encodeURIComponent(home);
 const socials = [
-  { label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl },
-  { label: 'Share on X', href: 'https://twitter.com/intent/tweet?url=' + shareUrl },
-  { label: 'Copy link for Instagram', href: '' },
-  { label: 'Open office in Google Maps', href: maps },
+  { file: 'meta.svg', label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl },
+  { file: 'x.svg', label: 'Share on X', href: 'https://twitter.com/intent/tweet?url=' + shareUrl },
+  { file: 'insta.svg', label: 'Copy link for Instagram', href: '' },
+  { file: 'google.svg', label: 'Open office in Google Maps', href: maps },
 ];
 
 function SocialLinks({ assets }: { assets: string }) {
@@ -26,11 +26,8 @@ function SocialLinks({ assets }: { assets: string }) {
   }
   return (
     <div className="relative mt-6 flex gap-2" onBlur={() => setMessage('')} onMouseLeave={() => setMessage('')}>
-      {socials.map(({label, href}, index) => {
-        const icon = <span aria-hidden="true" style={{
-          backgroundImage: 'url(' + assets + '/social.svg)',
-          backgroundPosition: (index * 100 / 3) + '% center'
-        }} />;
+      {socials.map(({label, href, file}) => {
+        const icon = <img src={assets + '/' + file} alt="" width={44} height={44} />;
         return href ? (
           <a className="footer-social" key={label} aria-label={label} title={label} href={href} target="_blank" rel="noopener noreferrer">{icon}</a>
         ) : (
