@@ -130,3 +130,51 @@ body { font-family: Inter, sans-serif; }
 @media (prefers-reduced-motion: reduce) {
   .footer-social:is(:hover,:focus-visible,:active) { transition: none; transform: none }
 }
+.industry-strip {
+  --gap: clamp(14px, 1.5vw, 24px);
+  margin-right: min(-24px, calc(616px - 50vw));
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  padding-block: 10px;
+}
+.industry-run { display: flex; gap: var(--gap); padding-right: var(--gap); flex: none }
+.industry-tile, .industry-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.industry-tile {
+  width: clamp(200px, 25vw, 320px);
+  aspect-ratio: 144 / 186;
+  border-radius: 12px;
+  transition: transform .32s ease;
+}
+.industry-tile img, .industry-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease }
+.industry-tile:focus-visible { outline-offset: -4px; outline-color: white }
+.industry-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3rem 1rem 1.25rem;
+  background: linear-gradient(transparent, #020b21e6);
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .25s, transform .25s;
+}
+.industry-tile:is(:hover,:focus-visible) .industry-caption { opacity: 1; transform: none }
+.industry-tile:hover { transform: translateY(-6px) }
+.industry-tile:hover img { transform: scale(1.045) }
+.industry-dialog { margin: auto; width: min(460px, 91vw); max-height: 90dvh; border-radius: 20px; color: #101828 }
+.industry-dialog::backdrop { background: #04102280; backdrop-filter: blur(5px) }
+.industry-cover { height: 155px; grid-template-rows: 100% }
+.industry-cover svg { width: 18% }
+.industry-dialog[open] { animation: industry-enter .32s ease-out }
+@keyframes industry-enter { from { opacity: 0; transform: translateY(16px) scale(.97) } }
+@media (prefers-reduced-motion: reduce) {
+  .industry-dialog[open], .industry-tile, .industry-tile img, .industry-caption { transition: none; animation: none; transform: none }
+}

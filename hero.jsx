@@ -1,20 +1,13 @@
+import Industries from "@/components/ui/industries";
 import FloatingDotsCta from "@/components/ui/floating-dots-cta";
 import Footer from "@/components/layout/Footer";
 import { Spotlight } from "@/components/ui/spotlight";
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Star, Search, ClipboardCheck, CalendarCheck, FileCheck2, X, Menu, Landmark, Factory, ChartNoAxesCombined, Laptop, ChefHat, ShoppingCart} from 'lucide-react';
+import {Star, Search, ClipboardCheck, CalendarCheck, FileCheck2, X, Menu} from 'lucide-react';
 
 const jobs = 'https://careerpageconsulting.com/jobs/';
 const links = [['Home','https://careerpageconsulting.com/'],['Find Jobs',jobs],['Build Resume','https://resume.careerpageconsulting.com/'],['About','https://careerpageconsulting.com/about/']];
-const industries = [
-  [Landmark, 'Banking, Financial Services and Fintech'],
-  [Factory, 'Engineering and Manufacturing'],
-  [ChartNoAxesCombined, 'KPO, Research and Data Analytics'],
-  [Laptop, 'Technology and Consulting'],
-  [ChefHat, 'Food Services, Hospitality, and Culinary Arts'],
-  [ShoppingCart, 'Retail and Fast-Moving Consumer Goods']
-];
 const stages = [
   ['Source', Search, 'Talent sourcing', 'Profiles shortlisted', 128, 136, '#1769ca'],
   ['Screen', ClipboardCheck, 'Candidate screening', 'Candidates screened', 84, 96, '#0e8290'],
@@ -102,17 +95,7 @@ function Hero() {
     <div><div role="group" aria-label="Hiring pipeline stages" style={delay(.6)} onFocus={()=>setFocused(true)} onBlur={e=>setFocused(e.currentTarget.contains(e.relatedTarget))} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} className="animate-fade-in-up inline-grid grid-cols-2 md:inline-flex items-center bg-gray-100 rounded-lg p-1 mb-7">
     {stages.map(([name,Icon],i)=><React.Fragment key={name}>{i>0&&<span aria-hidden="true" className="hidden md:block w-px h-5 bg-gray-300"/>}<button aria-pressed={active===i} onClick={()=>select(i)} className={'flex items-center justify-center gap-2 px-5 py-2 rounded-md text-sm '+(active===i?'bg-white text-black shadow-sm':'text-gray-600')}><Icon size={17}/>{name}</button></React.Fragment>)}</div></div>
     <section aria-label="Hiring pipeline preview" style={delay(.7)} className="animate-fade-in-up relative rounded-3xl overflow-hidden h-[400px] md:h-[500px]"><video ref={video} src="stellar-hero.mp4" autoPlay={!reduced} loop muted playsInline className="w-full h-full object-cover" aria-hidden="true"/>{visible&&<Pipeline key={active} active={active} close={()=>setVisible(false)}/>}</section>
-    <section aria-labelledby="industries-heading" style={delay(.8)} className="animate-fade-in-up mt-16 md:mt-24">
-      <h2 id="industries-heading" className="mb-8 text-3xl font-medium tracking-tight md:text-4xl">INDUSTRIES that we serve</h2>
-      <ul className="grid gap-x-8 text-left sm:grid-cols-2 lg:grid-cols-3">
-        {industries.map(([Icon, name]) => (
-          <li key={name} className="flex items-center gap-4 border-t border-gray-200 py-5">
-            <Icon aria-hidden="true" size={26} strokeWidth={1.7} className="shrink-0 text-blue-700" />
-            <span className="font-medium leading-snug text-gray-800">{name}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Industries />
   </main><Footer/></>;
 }
 createRoot(document.getElementById('root')).render(<Hero/>);
