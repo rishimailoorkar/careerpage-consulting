@@ -1,11 +1,52 @@
+import { useState } from 'react';
+import FloatingDotsCta from '@/components/ui/floating-dots-cta';
+
 const home = 'https://careerpageconsulting.com/';
 const jobs = home + 'jobs/';
+
+const maps = 'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent('Clayworks Create Campus, 11KM, Bannerghatta Rd, Arekere, Bengaluru 560076');
+const shareUrl = encodeURIComponent(home);
+const socials = [
+  { label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl },
+  { label: 'Share on X', href: 'https://twitter.com/intent/tweet?url=' + shareUrl },
+  { label: 'Copy link for Instagram', href: '' },
+  { label: 'Open office in Google Maps', href: maps },
+];
+
+function SocialLinks({ assets }: { assets: string }) {
+  const [message, setMessage] = useState('');
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(home);
+      setMessage('Link copied for Instagram');
+    } catch {
+      window.prompt('Copy the Careerpage link for Instagram', home);
+    }
+  }
+  return (
+    <div className="relative mt-6 flex gap-2" onBlur={() => setMessage('')} onMouseLeave={() => setMessage('')}>
+      {socials.map(({label, href}, index) => {
+        const icon = <span aria-hidden="true" style={{
+          backgroundImage: 'url(' + assets + '/social.svg)',
+          backgroundPosition: (index * 100 / 3) + '% center'
+        }} />;
+        return href ? (
+          <a className="footer-social" key={label} aria-label={label} title={label} href={href} target="_blank" rel="noopener noreferrer">{icon}</a>
+        ) : (
+          <button className="footer-social" key={label} aria-label={label} title={label} type="button" onClick={copyLink}>{icon}</button>
+        );
+      })}
+      <span role="status" className="absolute top-full mt-1 text-xs">{message}</span>
+    </div>
+  );
+}
 
 export default function Footer() {
   const assets = window.location.protocol === 'file:' ? './assets' : '/assets';
   return (
     <footer className="career-footer relative isolate overflow-hidden text-left">
-      <img src={assets + '/footer.svg'} alt="" className="footer-art" />
+      <img src={assets + '/footer.png'} alt="" className="footer-art" />
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center text-gray-900">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-tight">
@@ -14,12 +55,12 @@ export default function Footer() {
           <p className="mx-auto mt-5 max-w-lg text-base sm:text-lg text-gray-700">
             Explore available roles and take a step towards the career you want.
           </p>
-          <a className="mt-8 inline-flex rounded-full bg-black px-8 py-3 text-base font-medium text-white transition-colors hover:bg-gray-800" href={jobs}>Explore Jobs</a>
+          <FloatingDotsCta className="mt-8" href={jobs} label="Explore Jobs" />
         </div>
         <div className="footer-details grid gap-8 text-sm sm:text-base text-white">
           <div>
-            <a className="inline-block" href={home}><img src={assets + '/careerpage-white.svg'} alt="CareerPage – Think Talent" className="w-48 lg:w-56" /></a>
-            <img src={assets + '/social.svg'} alt="Meta, X, Instagram, Google" className="mt-6 w-48 lg:w-56" />
+            <a className="inline-block transition-opacity hover:opacity-80" href={home}><img src={assets + '/careerpage-white.svg'} alt="CareerPage – Think Talent" className="w-48 lg:w-56" /></a>
+            <SocialLinks assets={assets} />
           </div>
           <nav aria-label="Footer" className="flex flex-col items-start gap-1">
             <h3 className="mb-2 font-semibold">Quick Links</h3>
@@ -35,7 +76,7 @@ export default function Footer() {
           </div>
           <div>
             <h3 className="mb-3 font-semibold">Address</h3>
-            <address className="max-w-xs not-italic">Clayworks Create Campus, 11KM, Bannerghatta Rd, Omkar Nagar, Arekere, Bengaluru, Karnataka 560076</address>
+            <address className="max-w-xs not-italic"><a href={maps} target="_blank" rel="noopener noreferrer">Clayworks Create Campus, 11KM, Bannerghatta Rd, Omkar Nagar, Arekere, Bengaluru, Karnataka 560076</a></address>
           </div>
         </div>
       </div>
