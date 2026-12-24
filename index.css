@@ -152,7 +152,7 @@ body { font-family: Inter, sans-serif; }
   border-radius: 12px;
   transition: transform .32s ease;
 }
-.industry-tile img, .industry-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease }
+.industry-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease }
 .industry-tile:focus-visible { outline-offset: -4px; outline-color: white }
 .industry-caption {
   position: absolute;
@@ -169,10 +169,28 @@ body { font-family: Inter, sans-serif; }
 .industry-tile:is(:hover,:focus-visible) .industry-caption { opacity: 1; transform: none }
 .industry-tile:hover { transform: translateY(-6px) }
 .industry-tile:hover img { transform: scale(1.045) }
-.industry-dialog { margin: auto; width: min(460px, 91vw); max-height: 90dvh; border-radius: 20px; color: #101828 }
+.industry-dialog { margin: auto; width: min(820px, 92vw); max-height: 90dvh; border-radius: 20px; color: #101828 }
 .industry-dialog::backdrop { background: #04102280; backdrop-filter: blur(5px) }
-.industry-cover { height: 155px; grid-template-rows: 100% }
-.industry-cover svg { width: 18% }
+.industry-detail {
+  position: relative;
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 42px);
+  padding: 16px;
+  background: white;
+}
+.industry-cover { aspect-ratio: 144 / 186; width: 100%; overflow: visible }
+.industry-cover img { width: 100%; height: auto; object-fit: contain }
+.industry-copy { padding: 42px 22px 32px 0 }
+.industry-dialog { overscroll-behavior: contain }
+html:has(.industry-dialog[open]) { overflow: hidden }
+@media (max-width: 700px) {
+  .industry-dialog { width: min(420px, 92vw) }
+  .industry-detail { grid-template-columns: 1fr; gap: 20px; padding: 24px }
+  .industry-cover { width: min(44%, 18dvh); justify-self: center }
+  .industry-copy { padding: 0; text-align: center }
+}
 .industry-dialog[open] { animation: industry-enter .32s ease-out }
 @keyframes industry-enter { from { opacity: 0; transform: translateY(16px) scale(.97) } }
 @media (prefers-reduced-motion: reduce) {

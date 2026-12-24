@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import FloatingDotsCta from "./floating-dots-cta";
 import { Star, ShoppingCart, Pause, Play, X } from "lucide-react";
 
 const industries = [
@@ -110,13 +111,13 @@ export default function Industries() {
     </div>
     <dialog ref={dialog} aria-labelledby="industry-title" className="industry-dialog" onClose={() => setOpen(false)}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-      <div className="relative bg-white">
+      <div className="industry-detail">
         <div className="industry-cover">{artwork(selected.id)}</div>
-        <button type="button" aria-label="Close industry details" className="absolute top-4 right-4 rounded-full bg-white p-2" onClick={() => dialog.current?.close()}><X size={20}/></button>
-        <div className="p-6 sm:p-8">
-          <h3 id="industry-title" className="text-2xl font-semibold tracking-tight">{selected.name}</h3>
+        <button type="button" aria-label="Close industry details" className="absolute right-4 top-4 rounded-full bg-gray-100 p-2 text-gray-700 transition-colors hover:bg-gray-200" onClick={() => dialog.current?.close()}><X size={20}/></button>
+        <div className="industry-copy">
+          <h3 id="industry-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-balance">{selected.name}</h3>
           <p className="mt-4 leading-relaxed text-gray-600">{selected.detail}</p>
-          <a className="inline-block mt-6 font-medium text-blue-700 hover:underline" href="https://careerpageconsulting.com/jobs/">Explore Jobs →</a>
+          <FloatingDotsCta className="mt-6" href="https://careerpageconsulting.com/jobs/" label="Explore Jobs" />
         </div>
       </div>
     </dialog>
