@@ -40,7 +40,7 @@ export default function JobPreviewPane({
           {job.department}
         </span>
         <span className="text-xs text-gray-500">
-          Req {job.id} · Posted {job.postedAgo}
+          Posted {job.postedAgo}
         </span>
       </div>
 
