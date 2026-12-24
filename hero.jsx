@@ -1,3 +1,4 @@
+import Questions from "@/components/ui/questions";
 import Industries from "@/components/ui/industries";
 import FloatingDotsCta from "@/components/ui/floating-dots-cta";
 import Footer from "@/components/layout/Footer";
@@ -96,9 +97,11 @@ function Hero() {
     {stages.map(([name,Icon],i)=><React.Fragment key={name}>{i>0&&<span aria-hidden="true" className="hidden md:block w-px h-5 bg-gray-300"/>}<button aria-pressed={active===i} onClick={()=>select(i)} className={'flex items-center justify-center gap-2 px-5 py-2 rounded-md text-sm '+(active===i?'bg-white text-black shadow-sm':'text-gray-600')}><Icon size={17}/>{name}</button></React.Fragment>)}</div></div>
     <section aria-label="Hiring pipeline preview" style={delay(.7)} className="animate-fade-in-up relative rounded-3xl overflow-hidden h-[400px] md:h-[500px]"><video ref={video} src="stellar-hero.mp4" autoPlay={!reduced} loop muted playsInline className="w-full h-full object-cover" aria-hidden="true"/>{visible&&<Pipeline key={active} active={active} close={()=>setVisible(false)}/>}</section>
     <Industries />
+    <Questions />
   </main><Footer/></>;
 }
 createRoot(document.getElementById('root')).render(<Hero/>);
+
 
 
 
