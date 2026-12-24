@@ -94,6 +94,7 @@ body { font-family: Inter, sans-serif; }
 }
 .footer-details nav a,
 .footer-details a[href^="tel:"],
+.footer-details a[href^="mailto:"],
 .footer-details address a { color: #A9C3FF; }
 .footer-details a:hover { text-decoration: underline; text-underline-offset: 4px }
 .footer-details a:focus-visible { outline-color: white }
