@@ -92,6 +92,9 @@ body { font-family: Inter, sans-serif; }
   grid-template-columns: 1.6fr .72fr 1fr 1.2fr;
   margin-top: clamp(140px, 15vw, 300px);
 }
+.footer-details nav a,
+.footer-details a[href^="tel:"],
+.footer-details address a { color: #A9C3FF; }
 .footer-details a:hover { text-decoration: underline; text-underline-offset: 4px }
 .footer-details a:focus-visible { outline-color: white }
 @media (max-width: 1100px), (min-width: 1550px) {
