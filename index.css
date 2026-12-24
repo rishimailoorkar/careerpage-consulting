@@ -59,19 +59,19 @@ body { font-family: Inter, sans-serif; }
 }
 @media (forced-colors: active) { .job-gradient { color: CanvasText } }
 
-:root {
-  --highlight-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 16 16'%3E%3Cpath transform='rotate(-90 8 8)' fill='%232563eb' stroke='white' stroke-width='1' stroke-linejoin='round' d='M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z'/%3E%3C/svg%3E");
+
+#root { isolation: isolate; }
+.cursor-spotlight {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2563eb38, #60a5fa22 45%, transparent 72%);
+  filter: blur(12px);
+  opacity: 0;
+  transition: opacity 200ms ease;
 }
-.highlight-tip {
-  position: absolute;
-  left: 100%;
-  top: 100%;
-  width: 20px;
-  height: 20px;
-  background: var(--highlight-arrow) no-repeat;
-}
-@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  body, a[href], button:enabled { cursor: var(--highlight-arrow) 2 2, auto }
-  a[data-native-cursor] { cursor: pointer }
-  input, textarea, [contenteditable="true"] { cursor: text }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .cursor-spotlight { display: none }
 }
