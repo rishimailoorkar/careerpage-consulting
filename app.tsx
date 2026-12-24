@@ -10,9 +10,6 @@ import {
 } from 'react-router-dom';
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
-import PageCursor from '@/components/layout/PageCursor';
-import { LiquidCursor } from '@/components/ui/liquid-cursor';
-import MagneticCursor from '@/components/ui/magnetic-cursor';
 import Hero from '@/hero';
 import FindJobs from '@/pages/FindJobs';
 import JobApply from '@/pages/JobApply';
@@ -71,20 +68,12 @@ function ScrollAndRouteBridge() {
   return null;
 }
 
-function PageShell({
-  children,
-  showLiquidCursor = false,
-}: {
-  children: ReactNode;
-  showLiquidCursor?: boolean;
-}) {
+function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative isolate min-h-screen flex flex-col bg-white text-black">
-      {showLiquidCursor && <LiquidCursor />}
       <Navbar />
       <div className="relative z-10 flex-1 w-full">{children}</div>
       <Footer />
-      <PageCursor />
     </div>
   );
 }
@@ -97,16 +86,13 @@ function App() {
         <Route
           path="/"
           element={
-            <>
-              <Hero />
-              <MagneticCursor />
-            </>
+            <Hero />
           }
         />
         <Route
           path="/jobs"
           element={
-            <PageShell showLiquidCursor>
+            <PageShell>
               <FindJobs />
             </PageShell>
           }
@@ -114,7 +100,7 @@ function App() {
         <Route
           path="/jobs/:slug"
           element={
-            <PageShell showLiquidCursor>
+            <PageShell>
               <JobDetail />
             </PageShell>
           }
@@ -122,7 +108,7 @@ function App() {
         <Route
           path="/jobs/:slug/apply"
           element={
-            <PageShell showLiquidCursor>
+            <PageShell>
               <JobApply />
             </PageShell>
           }
@@ -173,3 +159,4 @@ const rootElement = document.getElementById('root');
 if (rootElement) {
   createRoot(rootElement).render(<App />);
 }
+

@@ -1,5 +1,5 @@
 import FloatingDotsCta from "@/components/ui/floating-dots-cta";
-import MagneticCursor from "@/components/ui/magnetic-cursor";
+import { PointerHighlight } from "@/components/ui/pointer-highlight";
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Star, Search, ClipboardCheck, CalendarCheck, FileCheck2, X, Menu, Landmark, Factory, ChartNoAxesCombined, Laptop, ChefHat, ShoppingCart} from 'lucide-react';
@@ -95,7 +95,7 @@ function Hero() {
   function select(i){setActive(i);setVisible(true)}
   return <><Navigation/><main className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-32 text-center">
     <div style={delay(.2)} className="animate-fade-in-up inline-flex items-center gap-2 mb-8 text-sm font-medium"><span className="w-6 h-6 rounded border border-gray-300 grid place-items-center"><Star size={14} fill="black"/></span>Careers &amp; Recruitment</div>
-    <h1 style={delay(.3)} className="animate-fade-in-up text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-normal leading-[1.1] tracking-tight mb-5">Build a better resume.<br/><span className="job-gradient">Find your next job.</span></h1>
+    <h1 style={delay(.3)} className="animate-fade-in-up text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-normal leading-[1.1] tracking-tight mb-5">Build a better resume.<br/><span className="job-gradient">Find your </span><PointerHighlight><span className="job-gradient">next job.</span></PointerHighlight></h1>
     <p style={delay(.4)} className="animate-fade-in-up text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Career opportunities, AI-assisted resume building and recruitment solutions.</p>
     <FloatingDotsCta data-native-cursor="" style={delay(.5)} className="animate-fade-in-up mb-12" href={jobs} label="Explore Jobs" />
     <div><div role="group" aria-label="Hiring pipeline stages" style={delay(.6)} onFocus={()=>setFocused(true)} onBlur={e=>setFocused(e.currentTarget.contains(e.relatedTarget))} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} className="animate-fade-in-up inline-grid grid-cols-2 md:inline-flex items-center bg-gray-100 rounded-lg p-1 mb-7">
@@ -114,7 +114,8 @@ function Hero() {
     </section>
   </main></>;
 }
-createRoot(document.getElementById('root')).render(<><Hero/><MagneticCursor/></>);
+createRoot(document.getElementById('root')).render(<Hero/>);
+
 
 
 
