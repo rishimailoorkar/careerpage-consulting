@@ -46,7 +46,19 @@ export default function Footer() {
   const assets = window.location.protocol === 'file:' ? './assets' : '/assets';
   return (
     <footer className="career-footer relative isolate overflow-hidden text-left">
-      <img src={assets + '/footer.png'} alt="" className="footer-art" />
+      <img
+        className="footer-art"
+        src={assets + '/footer-1600.webp'}
+        srcSet={[800, 1600, 2400, 3200].map(width =>
+          `${assets}/footer-${width}.webp ${width}w`
+        ).join(', ')}
+        sizes="100vw"
+        width={1600}
+        height={1442}
+        loading="lazy"
+        decoding="async"
+        alt=""
+      />
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center text-gray-900">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-tight">
@@ -83,3 +95,4 @@ export default function Footer() {
     </footer>
   );
 }
+
