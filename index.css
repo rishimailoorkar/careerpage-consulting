@@ -80,6 +80,12 @@ body { font-family: Inter, sans-serif; }
   padding-top: clamp(64px, 6vw, 100px);
   padding-bottom: 29vw;
 }
+.career-footer {
+  clip-path: inset(0);
+}
+.career-footer > .cursor-spotlight {
+  background: radial-gradient(circle, #45baff66, #60a5fa38 44%, transparent 72%);
+}
 .footer-art {
   position: absolute;
   z-index: -2;

@@ -1,3 +1,4 @@
+import { Spotlight } from '@/components/ui/spotlight';
 import { useState } from 'react';
 import FloatingDotsCta from '@/components/ui/floating-dots-cta';
 
@@ -56,6 +57,7 @@ export default function Footer() {
         decoding="async"
         alt=""
       />
+      <Spotlight size={200} />
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center text-gray-900">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-tight">
