@@ -17,11 +17,12 @@ export function Label({ children }: { children: string }) {
 }
 
 export function AboutIntro({ full = false }: {full?: boolean}) {
-  return <section className="company-section grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-    <img src="/assets/people/18067562.jpg" alt="Colleagues gathered around a laptop in an office" loading={full ? "eager" : "lazy"} className="aspect-[3/2] w-full rounded-2xl object-cover lg:aspect-[6/5]"/>
-    <div className="space-y-5 text-lg leading-relaxed text-slate-600">
-      {!full && <div className="text-black"><Label>About Careerpage</Label>
-        <h2>Based in Bengaluru.<br/><span className="job-gradient">Hiring since 2010.</span></h2></div>}
+  return <section className={full ? "company-section grid items-center gap-8 lg:grid-cols-2 lg:gap-16" : "company-section grid gap-8 border-b border-slate-200 pb-16 lg:grid-cols-2 lg:gap-16"}>
+    {full ? <img src="/assets/story.jpg" alt="Illustration of a professional adjusting his tie" className="mx-auto aspect-[3/4] w-full max-w-md rounded-2xl"/> : <div>
+      <Label>About Careerpage</Label>
+      <h2>Based in Bengaluru.<br/><span className="job-gradient">Hiring since 2010.</span></h2>
+    </div>}
+    <div className={"space-y-5 text-lg leading-relaxed text-slate-600" + (full ? "" : " lg:pt-10")}>
       {full && <h2 className="text-black">Our story</h2>}
       <p>At Careerpage Consulting, we help people find their next role and employers build teams across financial services, engineering, technology and more.</p>
       <p>We start by listening. For candidates, that means understanding which skills you want to use and where you want to grow. For employers, we get to know the team and what the new hire will do day to day.</p>
