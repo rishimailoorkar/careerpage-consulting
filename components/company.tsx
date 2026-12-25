@@ -1,3 +1,4 @@
+import FloatingDotsCta from "./ui/floating-dots-cta";
 import { useRef, useState, type PointerEvent } from "react";
 import { Star, ArrowUpRight, MessagesSquare, Scale, ShieldCheck, Users, RefreshCw, Sparkles } from "lucide-react";
 import { Demo } from "./ui/career-tools";
@@ -16,11 +17,16 @@ export function Label({ children }: { children: string }) {
 }
 
 export function AboutIntro() {
-  return <section className="company-section grid gap-6 border-y border-gray-200 py-12 md:grid-cols-2 md:py-16">
-    <div><Label>About us</Label><h2>About <span className="job-gradient">Careerpage</span></h2></div>
-    <div className="self-center">
-      <p className="text-lg leading-relaxed text-gray-600">Since 2010, our Bengaluru recruitment team has helped people find roles that fit their career goals and employers find the skills their teams need.</p>
-      <a href="/about" className="mt-5 inline-flex items-center gap-2 font-medium text-blue-700 hover:underline">More about Careerpage <ArrowUpRight size={18}/></a>
+  return <section className="company-section grid gap-8 border-b border-slate-200 pb-16 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <Label>About Careerpage</Label>
+      <h2>Based in Bengaluru.<br/><span className="job-gradient">Hiring since 2010.</span></h2>
+    </div>
+    <div className="space-y-5 text-lg leading-relaxed text-slate-600 lg:pt-10">
+      <p>At Careerpage Consulting, we help people find their next role and employers build teams across financial services, engineering, technology and more.</p>
+      <p>We start by listening. For candidates, that means understanding which skills you want to use and where you want to grow. For employers, we get to know the team and what the new hire will do day to day.</p>
+      <p>Our recruiters stay involved from the first conversation through interviews and onboarding.</p>
+      <a href="/about" className="group inline-flex items-center gap-2 text-base font-medium text-blue-700 hover:underline">More about Careerpage <ArrowUpRight className="transition-transform group-hover:translate-x-1" size={18}/></a>
     </div>
   </section>;
 }
@@ -45,8 +51,8 @@ export function Values() {
     <div className="mt-10 grid items-center gap-10 rounded-3xl bg-slate-50 px-4 py-10 lg:grid-cols-2 lg:px-12 lg:py-16">
       <div>
         <div className="value-wheel">
-          {values.map(({name, icon: Symbol},i) => <button type="button" key={name} aria-label={name} aria-pressed={index === i} onClick={() => choose(i)}>
-            <Symbol size={22}/><span>{name}</span>
+          {values.map(({name},i) => <button type="button" key={name} aria-label={(i+1)+' '+name} aria-pressed={index === i} onClick={() => choose(i)}>
+            {i+1}
           </button>)}
           <div className="value-knob" role="slider" tabIndex={0} aria-label="Company value" aria-valuemin={1} aria-valuemax={4} aria-valuenow={index+1} aria-valuetext={name}
             onKeyDown={e => {
@@ -75,7 +81,7 @@ export function Values() {
       </div>
       <div className="mx-auto w-full max-w-md" aria-live="polite">
         <div key={name} className="value-copy">
-          <Icon className="mb-5 text-blue-700" size={34}/>
+          <div className="mb-5 flex items-center gap-3 text-sm font-medium text-blue-700"><Icon size={26}/>Value {index+1} of 4</div>
           <h3 className="text-3xl font-medium tracking-tight">{name}</h3>
           <p className="mt-4 text-lg font-medium">{lead}</p>
           <p className="mt-3 leading-relaxed text-slate-600">{text}</p>
@@ -93,12 +99,12 @@ export function Platform() {
     <Label>Our Platform</Label>
     <h2>Our very own<br/><span className="job-gradient">Recruitment Management Solutions.</span></h2>
     <div className="mt-10 grid items-center gap-8 rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-white to-blue-200 p-5 md:grid-cols-[34%_1fr] lg:gap-14 lg:p-7">
-      <div className="relative overflow-hidden rounded-lg"><Demo platform expanded/></div>
+      <div className="relative overflow-hidden rounded-lg"><Demo platform/></div>
       <div className="max-w-2xl pb-3 md:pr-6">
         <h3 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Sparkles size={24}/>RecruitIntell</h3>
         <p className="mt-5 leading-relaxed text-gray-700">Create job requisitions, post openings across platforms and track applications in one place. Manage candidates, coordinate interviews and guide new hires through onboarding.</p>
         <p className="mt-4 leading-relaxed text-gray-700">Remote teams can share the same hiring workflow and see where each candidate stands.</p>
-        <a className="mt-7 inline-flex rounded-full bg-black px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700" href="https://recruitintell.com/">Explore Platform</a>
+        <FloatingDotsCta data-native-cursor="" className="mt-7" href="https://recruitintell.com/" label="Explore Platform"/>
       </div>
     </div>
   </section>;
