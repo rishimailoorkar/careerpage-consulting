@@ -1,50 +1,52 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 
-// Paths follow the artwork in local scene coordinates. Each piece pivots at
-// its joint, with overlap at the collar, cuff or sleeve to conceal the seam.
+// The illustration stays intact. Only the overlaid ink and highlights animate.
+// Coordinates use the original sheet so the eyes stay aligned at any size.
 const scenes = {
   story: {
-    x: 0, y: 0,
-    parts: [
-      ["adjust", "334px 915px", "M142 1278L193 936 365 779 414 750 468 625 602 574 658 635 627 711 597 735 553 797 456 869 478 889 274 1147Z"],
-    ],
+    box: "0 0 1086 1448",
+    ink: <g className="ink-blink">
+      <path fill="#a09ce9" d="M438 377L504 344 536 335 500 390 457 397Z"/>
+      <path fill="#121341" d="M452 388L499 380 524 356 502 387 464 393Z"/>
+    </g>,
   },
   interview: {
-    x: 0, y: 0,
-    parts: [
-      ["nod", "211px 260px", "M79 56L136 51 190 5H348L386 140 333 250 280 257 244 290 160 237 66 206Z"],
-      ["gesture", "696px 390px", "M421 262L478 205 641 253 628 286 590 370 549 398 437 353Z"],
-    ],
+    box: "2 1.5 720 540",
+    ink: <g className="ink-blink">
+      <path fill="#a3a2eb" d="M260 148L304 131 318 146 301 159 270 158Z M332 127L349 110 351 131 338 136Z"/>
+      <path fill="#101337" d="M261 150Q292 158 315 143Q294 163 261 150 M334 130L350 121 346 128Z"/>
+    </g>,
   },
   review: {
-    x: -724, y: 0,
-    parts: [
-      ["read", "341px 233px", "M208 41L283 3H443L487 160 448 209 397 225 361 265 276 213 230 170Z"],
-      ["paper", "141px 487px", "M117 481L139 397 196 349 208 281 413 300 369 410 355 501 150 504Z"],
-    ],
+    box: "726 1.5 720 540",
+    ink: <>
+      <path className="ink-glint" fill="#c4eaff" d="M1080 140L1095 142 1084 161 1079 160Z M1147 153L1159 154 1148 172 1138 171Z"/>
+      <path className="ink-trace" fill="none" stroke="#3349aa" strokeWidth="4" pathLength="1" d="M977 389L1095 406"/>
+    </>,
   },
   handshake: {
-    x: 0, y: -543,
-    parts: [
-      ["shake", "362px 278px", "M-10 8L255 126 391 109 537 119 735 7V379L560 430 328 444 61 399 -10 368Z"],
-    ],
+    box: "2 544.5 720 540",
+    ink: <path className="ink-accent" stroke="#cbeaff" strokeLinecap="round" strokeWidth="6" fill="none"
+      d="M354 667v-38 M310 674l-17-26 M399 674l17-26"/>,
   },
   colleagues: {
-    x: -724, y: -543,
-    parts: [
-      ["look", "296px 307px", "M168 167L225 56 378 9 449 78 460 229 395 273 347 293 299 340 211 308 140 235Z"],
-      ["lift", "524px 289px", "M442 124L498 13 655 27 674 204 614 272 558 303 519 320 462 243Z"],
-    ],
+    box: "726 544.5 720 540",
+    ink: <>
+      <g className="ink-blink">
+        <path fill="#9999e7" d="M1014 664L1055 655 1075 667 1074 680 1036 678Z M1098 674L1111 672 1123 684 1108 691Z"/>
+        <path fill="#0e1134" d="M1015 663Q1043 677 1073 675Q1044 684 1015 663 M1101 678L1122 684 1110 686Z"/>
+      </g>
+      <path className="ink-glint" fill="#d5f1ff" d="M1260 665L1273 665 1259 688 1254 681Z M1316 670L1327 670 1315 691 1309 685Z"/>
+    </>,
   },
 };
 
 export default function CharacterScene({scene, alt}: {scene: keyof typeof scenes; alt: string}) {
-  const id = useId().replace(/:/g, "");
   const ref = useRef<HTMLDivElement>(null);
   const [play, setPlay] = useState(0);
-  const {x, y, parts} = scenes[scene];
   const portrait = scene === "story";
+  const {box, ink} = scenes[scene];
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
@@ -57,19 +59,11 @@ export default function CharacterScene({scene, alt}: {scene: keyof typeof scenes
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={ref} className={"group relative isolate overflow-hidden " + (portrait ? "mx-auto w-full max-w-md rounded-2xl" : "rounded-xl")}>
-    <svg role="img" aria-label={alt} className="block w-full" viewBox={portrait ? "0 0 1086 1448" : "2 1.5 720 540"}>
-      <defs>
-        <image id={id} x={x} y={y} width={portrait ? 1086 : 1448} height={portrait ? 1448 : 1086}
-          href={portrait ? "/assets/story.jpg" : "/assets/recruitment.jpg"} preserveAspectRatio="none"/>
-        {parts.map(([name,,path]) => <clipPath id={id+name} key={name}><path d={path}/></clipPath>)}
-      </defs>
-      <use href={'#'+id}/>
-      {play > 0 && <g key={play}>
-        {parts.map(([name,origin]) => <g key={name} className={'character-'+name} style={{transformOrigin:origin}}>
-          <use href={'#'+id} clipPath={'url(#'+id+name+')'}/>
-        </g>)}
-      </g>}
+  return <div ref={ref} className={"relative isolate overflow-hidden " + (portrait ? "mx-auto w-full max-w-md rounded-2xl" : "rounded-xl")}>
+    <svg role="img" aria-label={alt} className="block w-full" viewBox={box}>
+      <image width={portrait ? 1086 : 1448} height={portrait ? 1448 : 1086}
+        href={portrait ? "/assets/story.jpg" : "/assets/recruitment.jpg"} preserveAspectRatio="none"/>
+      {play > 0 && <g key={play} className="scene-ink">{ink}</g>}
     </svg>
     <button type="button" aria-label={'Replay animation: '+alt} onClick={()=>setPlay(n=>n+1)}
       className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-blue-950 transition-colors hover:bg-white hover:text-blue-600 motion-reduce:hidden">

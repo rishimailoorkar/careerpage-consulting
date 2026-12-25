@@ -233,40 +233,57 @@ html:has(.industry-dialog[open]) { overflow: hidden }
 @media(prefers-reduced-motion:no-preference) { .value-copy { animation:industry-enter .3s ease-out } }
 @media(prefers-reduced-motion:reduce) { .value-knob i { transition:none } }
 
+.scene-ink > * { opacity: 0 }
 @media (prefers-reduced-motion: no-preference) {
-  .character-adjust { animation: tie-adjust 2.5s ease-in-out }
-  .character-gesture { animation: conversation 2.3s ease-in-out }
-  .character-nod { animation: listening 1.8s .65s ease-in-out }
-  .character-paper { animation: raise-paper 2.8s ease-in-out }
-  .character-read { animation: listening 2.4s .25s ease-in-out }
-  .character-shake { animation: shake-hands 1.9s ease-in-out }
-  .character-look { animation: look-up 2.6s ease-in-out }
-  .character-lift { animation: look-up 2.4s .4s ease-in-out }
+  .ink-blink { animation: blink .22s ease-in-out .35s, blink .23s ease-in-out 2.3s }
+  .ink-glint { animation: glint 1.25s ease-in-out .2s }
+  .ink-trace { stroke-dasharray: 1; animation: trace-line 1.6s ease .65s }
+  .ink-accent { animation: accent 1.4s ease-in-out .15s }
 }
-@keyframes tie-adjust {
-  35%,55% { transform: translate(2px,-9px) rotate(-1.8deg) }
-  71% { transform: translateY(-3px) }
-  83% { transform: translateY(-8px) rotate(-.6deg) }
+@keyframes blink { 40%,60% { opacity:1 } }
+@keyframes glint {
+  from { translate: -3px 0 }
+  45% { opacity:.75 }
+  to { translate: 5px 0 }
 }
-@keyframes conversation {
-  30% { transform: rotate(4deg) }
-  55% { transform: rotate(-1deg) }
-  75% { transform: rotate(2deg) }
+@keyframes trace-line {
+  0% { stroke-dashoffset:1 }
+  10%,65% { opacity:.85 }
+  60%,100% { stroke-dashoffset:0 }
 }
-@keyframes listening {
-  32% { transform: rotate(3.5deg) }
-  58% { transform: rotate(.2deg) }
-  74% { transform: rotate(1.7deg) }
+@keyframes accent {
+  0% { translate:0 12px }
+  35% { opacity:.95 }
+  100% { translate:0 -14px }
 }
-@keyframes raise-paper {
-  30%,64% { transform: translateY(-6px) rotate(-2deg) }
+
+/* Native view timelines keep scroll movement separate from hover transforms. */
+@keyframes depth-shift {
+  from { translate:0 var(--near) }
+  to { translate:0 var(--far) }
 }
-@keyframes shake-hands {
-  21% { transform: translateY(-19px) rotate(-.5deg) }
-  41% { transform: translateY(14px) rotate(.5deg) }
-  60% { transform: translateY(-11px) }
-  79% { transform: translateY(6px) }
-}
-@keyframes look-up {
-  40%,68% { transform: rotate(-2.5deg) translateY(-3px) }
+@keyframes wash-shift { from { background-position:0 0 } to { background-position:0 100% } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-depth="hero"], .industry-strip, .city-art, .career-footer { view-timeline: --section block }
+    [data-depth="hero"] video, .industry-tile, .city-art > circle, .city-art > g:first-of-type, .footer-art {
+      animation: depth-shift linear both;
+      animation-timeline: --section;
+    }
+    [data-depth="hero"] video { scale:1.12; --near:-5%; --far:5% }
+    .industry-strip { padding-block:24px }
+    .industry-tile { --near:12px; --far:-12px }
+    .industry-tile:nth-child(even) { --near:-12px; --far:12px }
+    .city-art > circle { --near:32px; --far:-8px }
+    .city-art > g:first-of-type { --near:15px; --far:-5px }
+    .footer-art {
+      --near:min(6vw,72px); --far:0px;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+    .platform-panel {
+      background-size:100% 130%;
+      animation: wash-shift linear both;
+      animation-timeline:view();
+    }
+  }
 }

@@ -1,6 +1,6 @@
 /** Line drawing of Bengaluru with the central dome and colonnade of Vidhana Soudha. */
 export default function Bengaluru() {
-  return <svg viewBox="0 0 1100 280" className="block w-full" aria-hidden="true" fill="white" stroke="#1766d2" strokeWidth="1.6" strokeLinejoin="round">
+  return <svg viewBox="0 0 1100 280" className="city-art block w-full" aria-hidden="true" fill="white" stroke="#1766d2" strokeWidth="1.6" strokeLinejoin="round">
     <circle cx="730" cy="147" r="137" fill="#e4efff" stroke="none"/>
     <g stroke="#a8c9f7" fill="#f5faff">
       {[15,70,125,190,242,310,415,755,820,890,945,1005].map((x,i)=>{

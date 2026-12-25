@@ -100,7 +100,7 @@ export function Platform() {
   return <section className="company-section">
     <Label>Our Platform</Label>
     <h2>Our very own<br/><span className="job-gradient">Recruitment Management Solutions.</span></h2>
-    <div className="mt-10 grid items-center gap-8 rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-white to-blue-200 p-5 md:grid-cols-[34%_1fr] lg:gap-14 lg:p-7">
+    <div className="platform-panel mt-10 grid items-center gap-8 rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-white to-blue-200 p-5 md:grid-cols-[34%_1fr] lg:gap-14 lg:p-7">
       <div className="relative overflow-hidden rounded-lg"><Demo platform/></div>
       <div className="max-w-2xl pb-3 md:pr-6">
         <h3 className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Sparkles size={24}/>RecruitIntell</h3>
