@@ -232,3 +232,41 @@ html:has(.industry-dialog[open]) { overflow: hidden }
 .value-copy { min-height:245px }
 @media(prefers-reduced-motion:no-preference) { .value-copy { animation:industry-enter .3s ease-out } }
 @media(prefers-reduced-motion:reduce) { .value-knob i { transition:none } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .character-adjust { animation: tie-adjust 2.5s ease-in-out }
+  .character-gesture { animation: conversation 2.3s ease-in-out }
+  .character-nod { animation: listening 1.8s .65s ease-in-out }
+  .character-paper { animation: raise-paper 2.8s ease-in-out }
+  .character-read { animation: listening 2.4s .25s ease-in-out }
+  .character-shake { animation: shake-hands 1.9s ease-in-out }
+  .character-look { animation: look-up 2.6s ease-in-out }
+  .character-lift { animation: look-up 2.4s .4s ease-in-out }
+}
+@keyframes tie-adjust {
+  35%,55% { transform: translate(2px,-9px) rotate(-1.8deg) }
+  71% { transform: translateY(-3px) }
+  83% { transform: translateY(-8px) rotate(-.6deg) }
+}
+@keyframes conversation {
+  30% { transform: rotate(4deg) }
+  55% { transform: rotate(-1deg) }
+  75% { transform: rotate(2deg) }
+}
+@keyframes listening {
+  32% { transform: rotate(3.5deg) }
+  58% { transform: rotate(.2deg) }
+  74% { transform: rotate(1.7deg) }
+}
+@keyframes raise-paper {
+  30%,64% { transform: translateY(-6px) rotate(-2deg) }
+}
+@keyframes shake-hands {
+  21% { transform: translateY(-19px) rotate(-.5deg) }
+  41% { transform: translateY(14px) rotate(.5deg) }
+  60% { transform: translateY(-11px) }
+  79% { transform: translateY(6px) }
+}
+@keyframes look-up {
+  40%,68% { transform: rotate(-2.5deg) translateY(-3px) }
+}

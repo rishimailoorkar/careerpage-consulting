@@ -1,3 +1,4 @@
+import CharacterScene from "./CharacterScene";
 import FloatingDotsCta from "./ui/floating-dots-cta";
 import { useRef, useState, type PointerEvent } from "react";
 import { Star, ArrowUpRight, MessagesSquare, Scale, ShieldCheck, Users, RefreshCw, Sparkles } from "lucide-react";
@@ -18,7 +19,7 @@ export function Label({ children }: { children: string }) {
 
 export function AboutIntro({ full = false }: {full?: boolean}) {
   return <section className={full ? "company-section grid items-center gap-8 lg:grid-cols-2 lg:gap-16" : "company-section grid gap-8 border-b border-slate-200 pb-16 lg:grid-cols-2 lg:gap-16"}>
-    {full ? <img src="/assets/story.jpg" alt="Illustration of a professional adjusting his tie" className="mx-auto aspect-[3/4] w-full max-w-md rounded-2xl"/> : <div>
+    {full ? <CharacterScene scene="story" alt="A professional adjusting his tie"/> : <div>
       <Label>About Careerpage</Label>
       <h2>Based in Bengaluru.<br/><span className="job-gradient">Hiring since 2010.</span></h2>
     </div>}
