@@ -1,3 +1,5 @@
+import Newsletter from "@/components/Newsletter";
+import Recruitment from "@/components/Recruitment";
 import { AboutIntro, Values, Platform } from '@/components/company';
 import CareerTools from "@/components/ui/career-tools";
 import Questions from "@/components/ui/questions";
@@ -102,8 +104,10 @@ function Hero() {
     <CareerTools />
     <Values />
     <Industries />
+    <Recruitment />
     <Platform />
     <Questions />
+    <Newsletter />
   </main><Footer/></>;
 }
 createRoot(document.getElementById('root')).render(<Hero/>);

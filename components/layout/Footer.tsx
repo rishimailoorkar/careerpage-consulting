@@ -40,7 +40,7 @@ function SocialLinks({ assets }: { assets: string }) {
   );
 }
 
-export default function Footer() {
+export default function Footer({ contact = false }: { contact?: boolean }) {
   const assets = window.location.protocol === 'file:' ? './assets' : '/assets';
   return (
     <footer className="career-footer relative isolate overflow-hidden text-left">
@@ -60,6 +60,11 @@ export default function Footer() {
       <Spotlight size={200} />
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center text-gray-900">
+          {contact ? <>
+            <h2 className="text-3xl font-medium tracking-tight md:text-5xl">Talk to a recruiter</h2>
+            <p className="mt-4 text-lg text-gray-700">Tell us about your next role or the person you’re looking to hire.</p>
+            <a href="tel:+919886724411" className="job-gradient mt-7 inline-block whitespace-nowrap text-[clamp(1.6rem,7vw,5.5rem)] font-medium leading-tight tracking-tight hover:underline decoration-blue-600 underline-offset-8">+91 98867 24411</a>
+          </> : <>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-tight">
             Your next<br /><span className="job-gradient">opportunity is waiting.</span>
           </h2>
@@ -67,6 +72,7 @@ export default function Footer() {
             Explore available roles and take a step towards the career you want.
           </p>
           <FloatingDotsCta className="mt-8" href={jobs} label="Explore Jobs" />
+          </>}
         </div>
         <div className="footer-details grid gap-8 text-sm sm:text-base text-white">
           <div>

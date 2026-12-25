@@ -16,17 +16,17 @@ export function Label({ children }: { children: string }) {
   </div>;
 }
 
-export function AboutIntro() {
-  return <section className="company-section grid gap-8 border-b border-slate-200 pb-16 lg:grid-cols-2 lg:gap-16">
-    <div>
-      <Label>About Careerpage</Label>
-      <h2>Based in Bengaluru.<br/><span className="job-gradient">Hiring since 2010.</span></h2>
-    </div>
-    <div className="space-y-5 text-lg leading-relaxed text-slate-600 lg:pt-10">
+export function AboutIntro({ full = false }: {full?: boolean}) {
+  return <section className="company-section grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <img src="/assets/people/18067562.jpg" alt="Colleagues gathered around a laptop in an office" loading={full ? "eager" : "lazy"} className="aspect-[3/2] w-full rounded-2xl object-cover lg:aspect-[6/5]"/>
+    <div className="space-y-5 text-lg leading-relaxed text-slate-600">
+      {!full && <div className="text-black"><Label>About Careerpage</Label>
+        <h2>Based in Bengaluru.<br/><span className="job-gradient">Hiring since 2010.</span></h2></div>}
+      {full && <h2 className="text-black">Our story</h2>}
       <p>At Careerpage Consulting, we help people find their next role and employers build teams across financial services, engineering, technology and more.</p>
       <p>We start by listening. For candidates, that means understanding which skills you want to use and where you want to grow. For employers, we get to know the team and what the new hire will do day to day.</p>
       <p>Our recruiters stay involved from the first conversation through interviews and onboarding.</p>
-      <a href="/about" className="group inline-flex items-center gap-2 text-base font-medium text-blue-700 hover:underline">More about Careerpage <ArrowUpRight className="transition-transform group-hover:translate-x-1" size={18}/></a>
+      {!full && <a href="/about" className="group inline-flex items-center gap-2 text-base font-medium text-blue-700 hover:underline">More about Careerpage <ArrowUpRight className="transition-transform group-hover:translate-x-1" size={18}/></a>}
     </div>
   </section>;
 }

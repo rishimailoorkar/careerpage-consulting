@@ -67,12 +67,12 @@ function ScrollAndRouteBridge() {
   return null;
 }
 
-function PageShell({ children }: { children: ReactNode }) {
+function PageShell({ children, contact = false }: { children: ReactNode; contact?: boolean }) {
   return (
     <div className="relative isolate min-h-screen flex flex-col bg-white text-black">
       <Navbar />
       <div className="relative z-10 flex-1 w-full">{children}</div>
-      <Footer />
+      <Footer contact={contact} />
     </div>
   );
 }
@@ -112,7 +112,7 @@ function App() {
             </PageShell>
           }
         />
-        <Route path="/about" element={<PageShell><About /></PageShell>} />
+        <Route path="/about" element={<PageShell contact><About /></PageShell>} />
         <Route
           path="/login"
           element={
