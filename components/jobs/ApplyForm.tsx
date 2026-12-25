@@ -248,12 +248,7 @@ export default function ApplyForm({ job, onDone }: ApplyFormProps) {
               Browse More Jobs
             </Link>
           )}
-          <Link
-            to="/build-resume"
-            className="rounded-full border border-gray-300 px-5 py-2.5 text-sm font-medium text-black hover:border-black transition-colors"
-          >
-            Optimize Resume
-          </Link>
+
         </div>
       </div>
     );

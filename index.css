@@ -228,3 +228,25 @@ html:has(.tool-dialog[open]) { overflow: hidden }
   .tool-dialog[open] { animation: industry-enter .28s ease-out }
 }
 @media (hover: none) { .demo-expand { opacity: 1 } }
+.company-section { margin-top: clamp(5rem,8vw,7rem); text-align: left }
+.company-section h2 { font-size: clamp(2.1rem,4.5vw,3.75rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.13 }
+.value-wheel { position:relative; width:min(62%,280px); aspect-ratio:1; margin:70px auto 82px; border-radius:50%; border:1px solid #cfdef0; display:grid; place-items:center }
+.value-wheel::before { content:""; position:absolute; inset:8%; border-radius:50%; background: repeating-conic-gradient(#9bb6d4 0deg 1deg,transparent 1deg 6deg); mask: radial-gradient(transparent 64%,black 65%) }
+.value-wheel button { position:absolute; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:white; border:1px solid #d5e1f0; color:#50647e; transition:background .25s,color .25s }
+.value-wheel button[aria-pressed=true], .value-wheel button:hover { background:#155dc4; color:white }
+.value-wheel button span { position:absolute; top:calc(100% + 6px); width:104px; font-size:12px; font-weight:500; line-height:1.25; color:#344358 }
+.value-wheel button[aria-pressed=true] span { color:#1259bb }
+.value-wheel button:nth-child(1) { top:-23px }
+.value-wheel button:nth-child(1) span { top:auto; bottom:calc(100% + 6px) }
+.value-wheel button:nth-child(2) { right:-23px }
+.value-wheel button:nth-child(3) { bottom:-23px }
+.value-wheel button:nth-child(4) { left:-23px }
+.value-knob { position:relative; width:54%; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; border-radius:50%; background:linear-gradient(145deg,white,#e2efff); color:#175db5; box-shadow:0 9px 24px #16376120,inset 0 0 0 3px white; font-size:13px; font-weight:500; cursor:grab; touch-action:none; user-select:none }
+.value-knob i { position:absolute; inset:6%; transition:transform .4s ease; pointer-events:none }
+.value-knob i::before { content:""; position:absolute; left:calc(50% - 3px); width:6px; height:12%; border-radius:8px; background:#1968d6 }
+.value-knob:active { cursor:grabbing }
+.value-knob:active i { transition:none }
+.value-copy { min-height:245px }
+@media(prefers-reduced-motion:no-preference) { .value-copy { animation:industry-enter .3s ease-out } }
+@media(prefers-reduced-motion:reduce) { .value-knob i { transition:none } }
+@media(max-width:400px) { .value-wheel button span { width:76px; font-size:11px } }

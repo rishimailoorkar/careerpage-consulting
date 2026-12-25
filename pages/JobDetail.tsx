@@ -306,20 +306,6 @@ export default function JobDetail() {
             </Link>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 space-y-2">
-            <p className="text-sm font-semibold text-black">
-              Want to tailor your resume first?
-            </p>
-            <p className="text-xs text-gray-600 leading-relaxed">
-              Use Careerpage&apos;s ATS keyword guidance before submitting your profile.
-            </p>
-            <Link
-              to="/build-resume"
-              className="inline-block pt-1 text-xs font-semibold text-blue-700 hover:text-black"
-            >
-              Go to Build Resume
-            </Link>
-          </div>
         </aside>
       </div>
 

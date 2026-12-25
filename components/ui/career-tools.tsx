@@ -3,31 +3,44 @@ import { Eye, Lightbulb, Maximize2, Pause, PenLine, Play, Star, X } from "lucide
 
 const tools = [
   {
-    name: "AI Assisted Writing",
+    name: "AI-Assisted Writing",
     icon: PenLine,
-    description: "Improve your writing with relevant keywords and ready-to-use phrases tailored to your experience.",
+    features: [
+      ["Keyword optimization", "Get suggestions based on your target job title, industry and skills to improve compatibility with applicant tracking systems (ATS)."],
+      ["Pre-written phrases", "Start with ready-to-use bullet points for Work Experience and Skills, then tailor them to your experience."],
+    ],
   },
   {
     name: "Resume Tips and Guidance",
     icon: Lightbulb,
-    description: "Follow practical tips, examples and checks to build a clear, professional resume.",
+    features: [
+      ["Built-in tips", "Get practical guidance as you write each section of your resume."],
+      ["Resume examples", "See what strong resumes look like across different industries."],
+      ["Error checks", "Catch spelling and formatting issues before you apply."],
+    ],
   },
   {
-    name: "Real Time Preview",
+    name: "Real-Time Preview",
     icon: Eye,
-    description: "See your changes as you type and compare layouts before choosing your resume design.",
+    features: [
+      ["Instant updates", "See each change appear in your resume as you type."],
+      ["Design switching", "Switch between designs to find the layout that best fits your experience."],
+      ["Side-by-side view", "Compare your edits with the preview and make quick adjustments."],
+    ],
   },
 ];
 
-function Demo({ index, expanded = false, suspended = false }: {
-  index: number;
+export function Demo({ index = 0, platform = false, expanded = false, suspended = false }: {
+  index?: number;
+  platform?: boolean;
   expanded?: boolean;
   suspended?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [playing, setPlaying] = useState(false);
-  const path = (location.protocol === "file:" ? "./" : "/") + "assets/tools/card-" + (index + 1);
+  const path = (location.protocol === "file:" ? "./" : "/") + "assets/tools/" + (platform ? "recruitintell" : "card-" + (index + 1));
+  const label = platform ? "RecruitIntell" : tools[index].name;
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -58,9 +71,9 @@ function Demo({ index, expanded = false, suspended = false }: {
 
   return <>
     <video ref={video} className="block w-full aspect-square object-contain" muted loop playsInline
-      poster={path + ".webp"} src={path + ".mp4"} preload="none" aria-label={tools[index].name}
+      poster={path + ".webp"} src={path + ".mp4"} preload="none" aria-label={label}
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-    <button type="button" className="demo-control" aria-label={(playing ? "Pause " : "Play ") + tools[index].name}
+    <button type="button" className="demo-control" aria-label={(playing ? "Pause " : "Play ") + label}
       onClick={() => {
         setPaused(playing);
         if (playing) video.current?.pause();
@@ -84,19 +97,29 @@ export default function CareerTools() {
       <h2 id="tools-heading" className="mt-4 mb-10 md:mb-16 text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-tight">
         A better resume<br/><span className="job-gradient">Stronger first impression.</span>
       </h2>
-      <div className="grid md:grid-cols-3 gap-y-10 gap-x-6 lg:gap-x-8">
-        {tools.map(({name, icon: Icon, description}, index) => (
-          <article key={name} className="group">
-            <div className="relative isolate overflow-hidden rounded-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1">
+      <div className="grid gap-6 lg:grid-cols-3">
+        {tools.map(({name, icon: Icon, features}, index) => (
+          <article key={name} className="group grid overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-blue-300 focus-within:border-blue-400 sm:grid-cols-2 lg:block">
+            <div className="relative isolate self-center overflow-hidden">
               <Demo index={index} suspended={selected !== null}/>
               <button type="button" className="absolute inset-0 w-full h-full focus-visible:outline-offset-[-4px]"
                 aria-label={'Enlarge ' + name + ' preview'} aria-haspopup="dialog"
                 onClick={() => { setSelected(index); dialog.current?.showModal(); }}/>
             </div>
-            <h3 className="mt-5 flex gap-3 items-center text-lg font-medium tracking-tight">
-              <Icon aria-hidden="true" className="shrink-0 text-slate-700" size={21} strokeWidth={1.6}/>{name}
-            </h3>
-            <p className="mt-3 leading-relaxed text-gray-600">{description}</p>
+            <div className="p-6 xl:p-7">
+              <h3 className="flex items-center gap-3 text-xl font-semibold leading-tight tracking-tight text-slate-950">
+                <Icon aria-hidden="true" className="shrink-0 text-blue-700" size={22} strokeWidth={1.7}/>
+                {name}
+              </h3>
+              <dl className="mt-5 divide-y divide-slate-100 border-t border-slate-200">
+                {features.map(([label, detail]) => (
+                  <div key={label} className="py-4 last:pb-0">
+                    <dt className="font-medium text-slate-900">{label}</dt>
+                    <dd className="mt-1 text-[15px] leading-6 text-slate-600">{detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </article>
         ))}
       </div>
@@ -108,9 +131,7 @@ export default function CareerTools() {
             <button type="button" className="p-2 rounded-full hover:bg-gray-100" aria-label="Close preview" onClick={() => dialog.current?.close()}><X size={20}/></button>
           </div>
           <div className="relative"><Demo index={selected} expanded/></div>
-          <div className="p-5 flex justify-center">
-            <a className="rounded-full bg-black text-white px-6 py-3 hover:bg-blue-700" href="https://resume.careerpageconsulting.com/" target="_blank" rel="noopener noreferrer">Build Resume</a>
-          </div>
+
         </div>}
       </dialog>
     </section>

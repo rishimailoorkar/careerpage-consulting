@@ -1,3 +1,4 @@
+import About from '@/pages/About';
 import { type ReactNode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
@@ -21,8 +22,6 @@ const EXTERNAL_TO_LOCAL_ROUTE: Record<string, string> = {
   'https://careerpageconsulting.com': '/',
   'https://careerpageconsulting.com/jobs/': '/jobs',
   'https://careerpageconsulting.com/jobs': '/jobs',
-  'https://resume.careerpageconsulting.com/': '/build-resume',
-  'https://resume.careerpageconsulting.com': '/build-resume',
   'https://careerpageconsulting.com/about/': '/about',
   'https://careerpageconsulting.com/about': '/about',
   'https://resume.careerpageconsulting.com/login': '/login',
@@ -113,30 +112,7 @@ function App() {
             </PageShell>
           }
         />
-        <Route
-          path="/build-resume"
-          element={
-            <PageShell>
-              <PlaceholderPage
-                title="Build"
-                accent="Resume"
-                description="We are building this page next in our page-by-page rollout."
-              />
-            </PageShell>
-          }
-        />
-        <Route
-          path="/about"
-          element={
-            <PageShell>
-              <PlaceholderPage
-                title="About"
-                accent="Careerpage"
-                description="We are building this page next in our page-by-page rollout."
-              />
-            </PageShell>
-          }
-        />
+        <Route path="/about" element={<PageShell><About /></PageShell>} />
         <Route
           path="/login"
           element={

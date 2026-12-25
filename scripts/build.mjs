@@ -31,7 +31,11 @@ const STATIC_ASSETS = [
   'careerpage-logo.png',
 ];
 
-fs.rmSync(distDir, { recursive: true, force: true });
+if (fs.existsSync(distDir)) {
+  for (const entry of fs.readdirSync(distDir)) {
+    fs.rmSync(path.join(distDir, entry), { recursive: true, force: true });
+  }
+}
 fs.mkdirSync(distDir, { recursive: true });
 for (const file of STATIC_ASSETS) {
   fs.copyFileSync(path.join(rootDir, file), path.join(distDir, file));

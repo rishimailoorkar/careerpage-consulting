@@ -1,3 +1,4 @@
+import { AboutIntro, Values, Platform } from '@/components/company';
 import CareerTools from "@/components/ui/career-tools";
 import Questions from "@/components/ui/questions";
 import Industries from "@/components/ui/industries";
@@ -9,7 +10,7 @@ import {createRoot} from 'react-dom/client';
 import {Star, Search, ClipboardCheck, CalendarCheck, FileCheck2, X, Menu} from 'lucide-react';
 
 const jobs = 'https://careerpageconsulting.com/jobs/';
-const links = [['Home','https://careerpageconsulting.com/'],['Find Jobs',jobs],['Build Resume','https://resume.careerpageconsulting.com/'],['About','https://careerpageconsulting.com/about/']];
+const links = [['Home','https://careerpageconsulting.com/'],['Find Jobs',jobs],['About','https://careerpageconsulting.com/about/']];
 const stages = [
   ['Source', Search, 'Talent sourcing', 'Profiles shortlisted', 128, 136, '#1769ca'],
   ['Screen', ClipboardCheck, 'Candidate screening', 'Candidates screened', 84, 96, '#0e8290'],
@@ -97,8 +98,11 @@ function Hero() {
     <div><div role="group" aria-label="Hiring pipeline stages" style={delay(.6)} onFocus={()=>setFocused(true)} onBlur={e=>setFocused(e.currentTarget.contains(e.relatedTarget))} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} className="animate-fade-in-up inline-grid grid-cols-2 md:inline-flex items-center bg-gray-100 rounded-lg p-1 mb-7">
     {stages.map(([name,Icon],i)=><React.Fragment key={name}>{i>0&&<span aria-hidden="true" className="hidden md:block w-px h-5 bg-gray-300"/>}<button aria-pressed={active===i} onClick={()=>select(i)} className={'flex items-center justify-center gap-2 px-5 py-2 rounded-md text-sm '+(active===i?'bg-white text-black shadow-sm':'text-gray-600')}><Icon size={17}/>{name}</button></React.Fragment>)}</div></div>
     <section aria-label="Hiring pipeline preview" style={delay(.7)} className="animate-fade-in-up relative rounded-3xl overflow-hidden h-[400px] md:h-[500px]"><video ref={video} src="stellar-hero.mp4" autoPlay={!reduced} loop muted playsInline className="w-full h-full object-cover" aria-hidden="true"/>{visible&&<Pipeline key={active} active={active} close={()=>setVisible(false)}/>}</section>
+    <AboutIntro />
     <CareerTools />
+    <Values />
     <Industries />
+    <Platform />
     <Questions />
   </main><Footer/></>;
 }

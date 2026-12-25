@@ -5,7 +5,6 @@ import { List, X } from '@phosphor-icons/react';
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Find Jobs', to: '/jobs' },
-  { label: 'Build Resume', to: '/build-resume' },
   { label: 'About', to: '/about' },
 ] as const;
 

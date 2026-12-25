@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 const questions = [
   ["How do I find a job through Careerpage?", "Open Find Jobs to browse available roles. Choose a listing to review the responsibilities and requirements, then use the application option on that page."],
   ["Which industries do you recruit for?", "We cover banking and fintech, engineering and manufacturing, research and data analytics, technology and consulting, hospitality and food services, and retail and consumer goods."],
-  ["How does the AI resume builder help me write?", "It suggests keywords and phrases for your role and skills. You can edit the suggestions to reflect your own experience and use the built-in tips to check for errors."],
+  ["How can AI help me write my resume?", "It suggests keywords and phrases for your role and skills. You can edit the suggestions to reflect your own experience and use the built-in tips to check for errors."],
   ["Can I preview my resume before I finish?", "Yes. The preview updates as you edit, so you can compare designs and see how your experience and skills fit on the page."],
   ["How can my hiring team use RecruitIntell?", "Your team can create job requisitions, publish openings, track applications, schedule interviews and coordinate onboarding, including when team members work remotely."]
 ];
