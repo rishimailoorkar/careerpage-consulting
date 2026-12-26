@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  ArrowCounterClockwise,
-  CaretDown,
-  MagnifyingGlass,
-  MapPin,
-  SlidersHorizontal,
-  X,
-} from '@phosphor-icons/react';
+import { MagnifyingGlass, MapPin, SlidersHorizontal } from '@phosphor-icons/react';
 import {
   DEPARTMENTS,
   EXPERIENCE_LEVELS,
@@ -14,19 +7,14 @@ import {
   POPULAR_LOCATIONS,
   WORK_MODES,
 } from '@/data/mockJobs';
-import type {
-  DepartmentVertical,
-  ExperienceLevel,
-  JobFilters,
-  JobType,
-  WorkMode,
-} from '@/types/job';
+import type { DepartmentVertical, ExperienceLevel, JobFilters, JobType } from '@/types/job';
 
 interface JobFiltersBarProps {
   filters: JobFilters;
   departmentCounts: Record<DepartmentVertical, number>;
   availableSkills: string[];
   onChange: (next: JobFilters) => void;
+  sorted: boolean;
   onReset: () => void;
 }
 
@@ -44,19 +32,16 @@ export default function JobFiltersBar({
   departmentCounts,
   availableSkills,
   onChange,
+  sorted,
   onReset,
 }: JobFiltersBarProps) {
   const [expanded, setExpanded] = useState(false);
 
   const advancedCount = countActiveAdvancedFilters(filters);
   const hasAnyFilter =
-    Boolean(filters.query || filters.location || filters.workMode) ||
-    advancedCount > 0;
+    Boolean(filters.query || filters.location || filters.workMode) || advancedCount > 0;
 
-  function updateField<K extends keyof JobFilters>(
-    key: K,
-    value: JobFilters[K]
-  ) {
+  function updateField<K extends keyof JobFilters>(key: K, value: JobFilters[K]) {
     onChange({ ...filters, [key]: value });
   }
 
@@ -69,215 +54,147 @@ export default function JobFiltersBar({
   }
 
   return (
-    <section aria-label="Search and filter jobs" className="space-y-4">
-      <div className="rounded-2xl border border-gray-200 bg-white p-2 shadow-sm">
-        <div className="grid gap-2 md:grid-cols-[1fr_240px_auto] md:items-center">
-          <label className="flex items-center gap-3 px-3 py-2">
-            <MagnifyingGlass size={18} className="text-gray-500 shrink-0" aria-hidden="true" />
-            <input
-              type="search"
-              value={filters.query}
-              onChange={(e) => updateField('query', e.target.value)}
-              placeholder="Role title, skill, or keyword..."
-              aria-label="Search job title or skill"
-              className="w-full bg-transparent text-sm text-black placeholder:text-gray-400 focus:outline-none"
-            />
-          </label>
-
-          <label className="flex items-center gap-3 border-t border-gray-100 px-3 py-2 md:border-l md:border-t-0">
-            <MapPin size={18} className="text-blue-700 shrink-0" aria-hidden="true" />
-            <input
-              type="text"
-              list="job-locations-list"
-              value={filters.location}
-              onChange={(e) => updateField('location', e.target.value)}
-              placeholder="City or Remote"
-              aria-label="Filter by location"
-              className="w-full bg-transparent text-sm text-black placeholder:text-gray-400 focus:outline-none"
-            />
-            <datalist id="job-locations-list">
-              {POPULAR_LOCATIONS.map((loc) => (
-                <option key={loc} value={loc} />
-              ))}
-            </datalist>
-          </label>
-
-          <div className="flex items-center gap-2 px-1 pb-1 md:pb-0">
+    <section aria-label="Search and filter jobs">
+      <form
+        role="search"
+        className="searchbar"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const results = document.getElementById('jobs-count');
+          results?.focus({ preventScroll: true });
+          results?.scrollIntoView({ block: 'start' });
+        }}
+      >
+        <label className="field">
+          <MagnifyingGlass aria-hidden="true" />
+          <input
+            type="search"
+            aria-label="Job title, skill or keyword"
+            placeholder="Job title, skill or keyword"
+            value={filters.query}
+            onChange={(e) => updateField('query', e.target.value)}
+          />
+        </label>
+        <label className="field">
+          <MapPin aria-hidden="true" />
+          <input
+            type="search"
+            aria-label="City or remote"
+            placeholder="City or remote"
+            list="job-cities"
+            value={filters.location}
+            onChange={(e) => updateField('location', e.target.value)}
+          />
+          <datalist id="job-cities">
+            {POPULAR_LOCATIONS.map((city) => (
+              <option key={city} value={city} />
+            ))}
+          </datalist>
+        </label>
+        <button className="search-btn">Search Jobs</button>
+      </form>
+      <div className="controls">
+        <div className="modes" role="group" aria-label="Work arrangement">
+          {(['', ...WORK_MODES] as const).map((mode) => (
             <button
-              type="button"
-              onClick={() => setExpanded((prev) => !prev)}
-              aria-expanded={expanded}
-              className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-800 hover:border-black transition-colors"
+              key={mode}
+              className={filters.workMode === mode ? 'mode active' : 'mode'}
+              aria-pressed={filters.workMode === mode}
+              onClick={() => updateField('workMode', mode)}
             >
-              <SlidersHorizontal size={15} />
-              Filters
-              {advancedCount > 0 && (
-                <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-blue-700 px-1.5 text-xs font-semibold text-white">
-                  {advancedCount}
-                </span>
-              )}
-              <CaretDown
-                size={15}
-                className={`transition-transform ${expanded ? 'rotate-180' : ''}`}
-              />
+              {mode || 'All roles'}
             </button>
-          </div>
+          ))}
         </div>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div
-          role="group"
-          aria-label="Work mode"
-          className="inline-flex flex-wrap items-center rounded-lg bg-gray-100 p-1"
-        >
-          {(['', ...WORK_MODES] as const).map((mode, idx) => {
-            const active = filters.workMode === mode;
-            const label = mode === '' ? 'All Modes' : mode;
-            return (
-              <div key={label} className="inline-flex items-center">
-                {idx > 0 && (
-                  <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-gray-300" />
-                )}
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => updateField('workMode', mode as WorkMode | '')}
-                  className={`rounded-md px-3.5 py-1.5 text-sm transition-colors ${
-                    active
-                      ? 'bg-white font-medium text-black shadow-sm'
-                      : 'text-gray-600 hover:text-black'
-                  }`}
-                >
-                  {label}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-
-        {hasAnyFilter && (
+        <div className="filters">
+          {(hasAnyFilter || sorted) && (
+            <button className="clear-btn" onClick={onReset}>
+              Reset
+            </button>
+          )}
           <button
-            type="button"
-            onClick={onReset}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-black transition-colors"
+            className="filter-btn"
+            aria-expanded={expanded}
+            aria-controls="advanced-jobs"
+            onClick={() => setExpanded(!expanded)}
           >
-            <ArrowCounterClockwise size={14} />
-            Clear all filters
+            <SlidersHorizontal aria-hidden="true" />
+            Advanced Filters{advancedCount > 0 && ' (' + advancedCount + ')'}
           </button>
-        )}
-      </div>
-
-      {expanded && (
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 space-y-5">
-          <div className="grid gap-4 md:grid-cols-3">
-            <div>
-              <label
-                htmlFor="filter-department"
-                className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-500"
-              >
-                Department / Vertical
-              </label>
-              <select
-                id="filter-department"
-                value={filters.department}
-                onChange={(e) =>
-                  updateField(
-                    'department',
-                    e.target.value as DepartmentVertical | ''
-                  )
-                }
-                className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-black focus:border-blue-700 focus:outline-none"
-              >
-                <option value="">All Departments</option>
-                {DEPARTMENTS.map((dept) => (
-                  <option key={dept} value={dept}>
-                    {dept} ({departmentCounts[dept]})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="filter-job-type"
-                className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-500"
-              >
-                Job Type
-              </label>
-              <select
-                id="filter-job-type"
-                value={filters.jobType}
-                onChange={(e) =>
-                  updateField('jobType', e.target.value as JobType | '')
-                }
-                className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-black focus:border-blue-700 focus:outline-none"
-              >
-                <option value="">All Types</option>
-                {JOB_TYPES.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="filter-experience"
-                className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-500"
-              >
-                Experience Level
-              </label>
-              <select
-                id="filter-experience"
-                value={filters.experienceLevel}
-                onChange={(e) =>
-                  updateField(
-                    'experienceLevel',
-                    e.target.value as ExperienceLevel | ''
-                  )
-                }
-                className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-black focus:border-blue-700 focus:outline-none"
-              >
-                <option value="">Any Experience</option>
-                {EXPERIENCE_LEVELS.map((level) => (
-                  <option key={level} value={level}>
-                    {level}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
-              Core Skills
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {availableSkills.slice(0, 14).map((skill) => {
-                const selected = filters.skills.includes(skill);
-                return (
-                  <button
-                    key={skill}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => toggleSkill(skill)}
-                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                      selected
-                        ? 'bg-black text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                  >
-                    {skill}
-                    {selected && <X size={12} />}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
-      )}
+      </div>
+      <div id="advanced-jobs" hidden={!expanded} className="filter-panel">
+        <label>
+          Industry
+          <select
+            value={filters.department}
+            onChange={(e) => updateField('department', e.target.value as DepartmentVertical)}
+          >
+            <option value="">All industries</option>
+            {DEPARTMENTS.map((d) => (
+              <option key={d} value={d}>
+                {d} ({departmentCounts[d]})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Experience
+          <select
+            value={filters.experienceLevel}
+            onChange={(e) => updateField('experienceLevel', e.target.value as ExperienceLevel)}
+          >
+            <option value="">Any experience</option>
+            {EXPERIENCE_LEVELS.map((level) => (
+              <option key={level}>{level}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Location
+          <select
+            value={filters.location}
+            onChange={(e) => updateField('location', e.target.value)}
+          >
+            <option value="">All locations</option>
+            {filters.location && !POPULAR_LOCATIONS.includes(filters.location) && (
+              <option>{filters.location}</option>
+            )}
+            {POPULAR_LOCATIONS.map((city) => (
+              <option key={city}>{city}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Job type
+          <select
+            value={filters.jobType}
+            onChange={(e) => updateField('jobType', e.target.value as JobType)}
+          >
+            <option value="">All types</option>
+            {JOB_TYPES.map((type) => (
+              <option key={type}>{type}</option>
+            ))}
+          </select>
+        </label>
+        <details className="col-span-full">
+          <summary className="cursor-pointer py-3 text-sm font-medium">
+            Skills {filters.skills.length > 0 && '(' + filters.skills.length + ')'}
+          </summary>
+          <div className="flex flex-wrap gap-2">
+            {availableSkills.map((skill) => (
+              <button
+                key={skill}
+                className="mode border"
+                aria-pressed={filters.skills.includes(skill)}
+                onClick={() => toggleSkill(skill)}
+              >
+                {skill}
+              </button>
+            ))}
+          </div>
+        </details>
+      </div>
     </section>
   );
 }

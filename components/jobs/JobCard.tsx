@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Bank,
@@ -7,12 +8,16 @@ import {
   type Icon,
   Laptop,
   MapPin,
+  ArrowUpRight,
+  Copy,
   ShoppingBag,
 } from '@phosphor-icons/react';
 import type { DepartmentVertical, JobListing } from '@/types/job';
 
 interface JobCardProps {
   job: JobListing;
+  selected: boolean;
+  onSelect: () => void;
 }
 
 const DEPARTMENT_ICONS: Record<DepartmentVertical, Icon> = {
@@ -24,13 +29,6 @@ const DEPARTMENT_ICONS: Record<DepartmentVertical, Icon> = {
   'Retail & FMCG': ShoppingBag,
 };
 
-function formatCompactSalary(job: JobListing): string {
-  if (job.jobType === 'Internship') {
-    return '₹35k–45k/mo';
-  }
-  return `₹${job.salaryMinLpa}L–${job.salaryMaxLpa}L PA`;
-}
-
 function formatPostedDate(isoDate: string, fallback: string): string {
   const parsed = new Date(`${isoDate}T00:00:00`);
   if (Number.isNaN(parsed.getTime())) return fallback;
@@ -41,72 +39,126 @@ function formatPostedDate(isoDate: string, fallback: string): string {
   });
 }
 
-export default function JobCard({ job }: JobCardProps) {
-  const DeptIcon = DEPARTMENT_ICONS[job.department];
-  const visibleSkills = job.skills.slice(0, 3);
-
+export default function JobCard({ job, selected, onSelect }: JobCardProps) {
   return (
-    <Link
-      to={`/jobs/${job.slug}`}
-      data-cursor-dot=""
-      className="group flex h-full flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 text-left transition-all hover:border-blue-600 hover:shadow-md"
+    <button
+      className={selected ? 'job selected' : 'job'}
+      aria-pressed={selected}
+      onClick={onSelect}
     >
-      <div>
-        <div className="flex items-start gap-3.5">
-          <span
-            aria-hidden="true"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700 transition-colors group-hover:border-blue-700 group-hover:bg-blue-700 group-hover:text-white"
-          >
-            <DeptIcon size={20} weight="duotone" />
-          </span>
+      <span className="job-title block">{job.title}</span>
+      <span className="sector block">{job.department}</span>
+      <span className="job-meta">
+        <span>{job.location}</span>
+        {job.location !== job.workMode && <span>{job.workMode}</span>}
+        <span>{job.experienceYears}</span>
+        {job.salaryLabel && <span className="salary">{job.salaryLabel}</span>}
+      </span>
+      <span className="job-arrow" aria-hidden="true">
+        ›
+      </span>
+    </button>
+  );
+}
 
-          <div className="min-w-0 flex-1">
-            <h3 className="line-clamp-2 text-sm font-semibold leading-snug tracking-tight text-black">
-              {job.title}
-            </h3>
-            <p className="mt-0.5 truncate text-[11px] font-medium uppercase tracking-wide text-gray-500">
-              {job.department}
-            </p>
+export function JobPreview({ job }: { job: JobListing }) {
+  const [copy, setCopy] = useState('Copy title');
+  const Icon = DEPARTMENT_ICONS[job.department];
+  const path = '/jobs/' + job.slug;
+  return (
+    <article className="detail" aria-label="Selected job" tabIndex={0}>
+      <div className="detail-top">
+        <div className="detail-icon">
+          <Icon size={24} aria-hidden="true" />
+        </div>
+        <span className="posted">Posted {formatPostedDate(job.postedDateIso, job.postedAgo)}</span>
+      </div>
+      <div className="category">{job.department}</div>
+      <h2>
+        <Link to={path} className="hover:underline">
+          {job.title}
+        </Link>
+      </h2>
+      <div className="location">
+        <MapPin aria-hidden="true" />
+        {job.location} · {job.jobType}
+      </div>
+      <div className="facts">
+        <div className="fact">
+          <small>Experience</small>
+          <b>{job.experienceYears}</b>
+        </div>
+        <div className="fact">
+          <small>Work mode</small>
+          <b>{job.workMode}</b>
+        </div>
+        {job.salaryLabel && (
+          <div className="fact">
+            <small>Compensation</small>
+            <b>{job.salaryLabel}</b>
           </div>
-        </div>
-
-        <p className="mt-4 flex items-center gap-1.5 text-xs font-medium text-gray-700">
-          <MapPin size={13} className="shrink-0 text-blue-700" aria-hidden="true" />
-          <span className="truncate uppercase tracking-wide">
-            {job.location}, India
-          </span>
-        </p>
-
-        <div className="mt-3 grid grid-cols-3 items-center gap-1.5 text-xs font-semibold text-black">
-          <span className="truncate">{job.experienceLevel}</span>
-          <span className="truncate text-center">{job.workMode}</span>
-          <span className="truncate text-right">{formatCompactSalary(job)}</span>
-        </div>
-
-        <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-gray-600">
-          {job.summary}
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {visibleSkills.map((skill) => (
-            <span
-              key={skill}
-              className="rounded-md bg-gray-100 px-2.5 py-1 text-[11px] font-medium text-gray-700"
-            >
+        )}
+      </div>
+      <div className="overview">
+        <h3>About the role</h3>
+        <p>{job.summary}</p>
+      </div>
+      <div className="skill-section">
+        <h3>Required skills</h3>
+        <div className="tags">
+          {job.skills.map((skill) => (
+            <span className="tag" key={skill}>
               {skill}
             </span>
           ))}
         </div>
       </div>
-
-      <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
-        <span className="text-gray-500">
-          {formatPostedDate(job.postedDateIso, job.postedAgo)}
-        </span>
-        <span className="font-medium text-blue-700 transition-colors group-hover:text-black">
-          View Role
-        </span>
+      <div className="action-row">
+        <Link className="apply" to={path + '/apply'}>
+          Apply for this role <ArrowUpRight size={17} />
+        </Link>
+        <button
+          className="copy"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(job.title);
+              setCopy('Copied');
+            } catch {
+              setCopy('Copy failed');
+            }
+          }}
+        >
+          <Copy aria-hidden="true" />
+          <span aria-live="polite">{copy}</span>
+        </button>
       </div>
-    </Link>
+      <div className="mt-6 text-sm leading-relaxed">
+        {(
+          [
+            ['Responsibilities', job.responsibilities],
+            ['Requirements', job.requirements],
+            ['Benefits', job.benefits],
+          ] as const
+        ).map(
+          ([title, items]) =>
+            items.length > 0 && (
+              <details key={title} className="border-t border-slate-200">
+                <summary className="cursor-pointer py-3 font-medium">{title}</summary>
+                <ul className="list-disc space-y-2 pb-4 pl-5 text-slate-600">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </details>
+            ),
+        )}
+        <p className="mt-4 text-slate-600">
+          {job.openings} {job.openings === 1 ? 'position' : 'positions'} · {job.id}
+        </p>
+        <Link className="inline-block py-3 text-blue-700 hover:underline" to={path}>
+          View full job details →
+        </Link>
+      </div>
+    </article>
   );
 }
