@@ -1,0 +1,222 @@
+.career-panel {
+  position: relative;
+  margin-top: clamp(5rem, 8vw, 7rem);
+  min-height: min(41.32vw, 526px);
+  background: url('/assets/search-panel.png') center / 100% 100% no-repeat;
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(52px, 6vw, 94px) 6% clamp(76px, 9vw, 126px);
+}
+.career-panel:focus-within {
+  z-index: 5;
+}
+.career-panel > div:first-child {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.career-panel > div:first-child span {
+  border-radius: 1px;
+  border-color: #b0c8ff;
+}
+.career-panel > div:first-child svg {
+  fill: white;
+}
+.career-panel h2 {
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.career-panel p {
+  margin-top: 14px;
+  color: #e2e8ff;
+  line-height: 1.5;
+}
+.panel-form {
+  display: flex;
+  align-items: center;
+  width: min(84%, 900px);
+  background: #fff;
+  border-radius: 60px;
+  padding: 12px 16px;
+  margin-top: clamp(36px, 4vw, 54px);
+  box-shadow:
+    0 0 0 11px #ffffff30,
+    0 6px 25px 10px #7885ff42;
+  color: #16171a;
+  text-align: left;
+}
+.panel-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+}
+.panel-field svg {
+  width: 22px;
+  height: 22px;
+  color: #535969;
+  stroke-width: 1.6;
+  flex: none;
+}
+.panel-field input {
+  width: 100%;
+  min-width: 0;
+  font-size: clamp(16px, 1.48vw, 20px);
+  margin: 0;
+  min-height: 44px;
+  background: transparent;
+  text-overflow: ellipsis;
+}
+.panel-field input::placeholder {
+  color: #71717a;
+}
+.panel-field input:focus-visible {
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+.panel-city {
+  flex: 0 0 27%;
+  position: relative;
+}
+.panel-city::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  height: 64%;
+  width: 1px;
+  background: #dedee5;
+}
+.panel-city input::placeholder {
+  color: #30303a;
+}
+.panel-city input::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+.panel-form .fdc-button {
+  min-height: 54px;
+  flex: none;
+  padding-inline: clamp(32px, 4vw, 54px);
+}
+.panel-form .fdc-inner {
+  transform: translateX(-10px);
+}
+.panel-form .fdc-icon {
+  opacity: 1;
+}
+.panel-form .fdc-button:hover .fdc-inner {
+  transform: translateX(-6px);
+}
+.panel-form [role='listbox'],
+.panel-empty {
+  position: absolute;
+  top: calc(100% + 20px);
+  left: 0;
+  z-index: 10;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  width: max(100%, min(470px, 65vw));
+  padding: 7px;
+  max-height: min(40dvh, 325px);
+  overflow-y: auto;
+  box-shadow: 0 14px 42px #060d4521;
+}
+.panel-form [role='option'],
+.panel-empty {
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.panel-form [role='option'] {
+  cursor: pointer;
+  border-radius: 10px;
+}
+.panel-form [role='option']:hover,
+.panel-form [aria-selected='true'] {
+  background: #edf5ff;
+  color: #1259bb;
+}
+.panel-form small {
+  display: block;
+  color: #566175;
+  margin-top: 3px;
+}
+.newsletter-panel .panel-form {
+  width: min(82%, 695px);
+  margin-top: 36px;
+}
+.newsletter-panel > small {
+  margin-top: 22px;
+  background: #040643da;
+  border-radius: 12px;
+  padding: 8px 14px;
+}
+@media (max-width: 1000px) {
+  .panel-form {
+    width: 100%;
+    padding: 9px;
+  }
+  .panel-field {
+    padding-inline: 12px;
+    gap: 7px;
+  }
+  .panel-form .fdc-button {
+    min-height: 48px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .career-panel {
+    background-size: cover;
+    border-radius: 28px;
+    padding: 50px 22px 64px;
+  }
+  .career-panel h2 {
+    font-size: clamp(23px, 5.7vw, 32px);
+  }
+  .career-panel > div:first-child {
+    font-size: 14px;
+  }
+  .panel-form,
+  .newsletter-panel .panel-form {
+    width: 100%;
+    max-width: 460px;
+    flex-direction: column;
+    border-radius: 24px;
+    gap: 6px;
+    padding: 10px;
+    box-shadow: 0 0 0 6px #ffffff35;
+  }
+  .panel-form > * {
+    width: 100%;
+  }
+  .panel-field {
+    flex: auto;
+  }
+  .panel-city {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+  }
+  .panel-city::before {
+    display: none;
+  }
+  .panel-form [role='listbox'],
+  .panel-empty {
+    width: calc(100% + 16px);
+    left: -8px;
+    top: 100%;
+  }
+  .career-panel p {
+    font-size: 14px;
+  }
+}

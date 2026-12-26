@@ -1,3 +1,4 @@
+import HomeSearch from "@/components/HomeSearch";
 import { AboutIntro, Values, Platform } from '@/components/company';
 import CareerTools from "@/components/ui/career-tools";
 import Questions from "@/components/ui/questions";
@@ -102,6 +103,7 @@ function Hero() {
     <CareerTools />
     <Values />
     <Industries />
+    <HomeSearch />
     <Platform />
     <Questions />
   </main><Footer/></>;
