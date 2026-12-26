@@ -1,4 +1,4 @@
-import AdvancedJobs from '@/pages/AdvancedJobs';
+import FindJobs from '@/pages/FindJobs';
 import About from '@/pages/About';
 import { type ReactNode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -13,7 +13,6 @@ import {
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
 import Hero from '@/hero';
-import FindJobs from '@/pages/FindJobs';
 import JobApply from '@/pages/JobApply';
 import JobDetail from '@/pages/JobDetail';
 import PlaceholderPage from '@/pages/PlaceholderPage';
@@ -83,7 +82,7 @@ function App() {
     <BrowserRouter>
       <ScrollAndRouteBridge />
       <Routes>
-        <Route path="/jobs/advanced" element={<PageShell><AdvancedJobs /></PageShell>} />
+        <Route path="/jobs/advanced" element={<PageShell><FindJobs /></PageShell>} />
         <Route
           path="/"
           element={

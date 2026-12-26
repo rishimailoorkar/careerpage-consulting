@@ -135,8 +135,8 @@ export function Sheet({
 
 export function ShareRole({ job }: { job: JobListing }) {
   const [message, setMessage] = useState('Copy link');
-  // Preview URLs may be local or protected. Share the public role instead.
-  const url = new URL('/jobs/' + job.slug, 'https://careerpage-consulting.vercel.app').href;
+  const origin = window.location.protocol === 'https:' ? window.location.origin : 'https://careerpage-consulting.vercel.app';
+  const url = new URL('/jobs/' + job.slug, origin).href;
   return (
     <div className="space-y-4 pb-5">
       <p>{job.title}</p>

@@ -17,7 +17,7 @@ import type {
 
 interface ApplyFormProps {
   job: JobListing;
-  onPreviewSubmit?: () => void;
+  onSubmitted?: () => void;
   onDone?: () => void;
 }
 
@@ -94,7 +94,7 @@ function validateResumeFile(file: File): string | null {
   return null;
 }
 
-export default function ApplyForm({ job, onDone, onPreviewSubmit }: ApplyFormProps) {
+export default function ApplyForm({ job, onDone, onSubmitted }: ApplyFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -190,15 +190,9 @@ export default function ApplyForm({ job, onDone, onPreviewSubmit }: ApplyFormPro
         form.highestQualification === 'Other'
           ? { ...form, highestQualification: otherQualification.trim() }
           : form;
-      const confirmation = onPreviewSubmit ? {
-        referenceId: 'DEMO-' + job.id,
-        submittedAtIso: new Date().toISOString(),
-        applicantName: payload.fullName.trim(),
-        jobTitle: job.title,
-        resumeFileName: payload.resumeFile?.name ?? '',
-      } : await submitApplication(payload);
+      const confirmation = await submitApplication(payload);
       setResult(confirmation);
-      onPreviewSubmit?.();
+      onSubmitted?.();
     } finally {
       setSubmitting(false);
     }
@@ -213,13 +207,13 @@ export default function ApplyForm({ job, onDone, onPreviewSubmit }: ApplyFormPro
 
         <div className="space-y-1.5">
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
-            {onPreviewSubmit ? "Demo application completed" : "Application Submitted"}
+            {onSubmitted ? "Demo application completed" : "Application Submitted"}
           </p>
           <h3 className="text-2xl font-semibold tracking-tight text-black">
             Thank you, {result.applicantName}
           </h3>
           <p className="text-sm text-gray-600 max-w-md mx-auto">
-            {onPreviewSubmit ? "This preview did not send your details to a recruiter." : <>Your application for <strong className="text-black">{result.jobTitle}</strong> has
+            {onSubmitted ? "No details were sent to a recruiter." : <>Your application for <strong className="text-black">{result.jobTitle}</strong> has
             been submitted.</>}
           </p>
         </div>
@@ -235,7 +229,7 @@ export default function ApplyForm({ job, onDone, onPreviewSubmit }: ApplyFormPro
           </div>
           <div className="flex justify-between">
             <span className="text-gray-500">Pipeline Status</span>
-            <span className="font-medium text-blue-700">{onPreviewSubmit ? "Demo only" : "Received by Careerpage Consulting"}</span>
+            <span className="font-medium text-blue-700">{onSubmitted ? "Demo only" : "Received by Careerpage Consulting"}</span>
           </div>
         </div>
 
@@ -588,7 +582,7 @@ export default function ApplyForm({ job, onDone, onPreviewSubmit }: ApplyFormPro
           disabled={submitting}
           className="inline-flex w-full items-center justify-center rounded-full bg-black text-white font-medium transition-all hover:shadow-md hover:brightness-110 recruit-gradient px-9 py-3 text-sm disabled:opacity-60 sm:w-auto"
         >
-          {submitting ? 'Submitting...' : onPreviewSubmit ? 'Simulate submission' : 'Submit Application'}
+          {submitting ? 'Submitting...' : onSubmitted ? 'Simulate submission' : 'Submit Application'}
         </button>
       </div>
     </form>

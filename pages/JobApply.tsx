@@ -1,3 +1,4 @@
+import { useJobIds } from '@/components/jobs/AdvancedTools';
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CaretRight } from '@phosphor-icons/react';
@@ -5,6 +6,7 @@ import ApplyForm from '@/components/jobs/ApplyForm';
 import { MOCK_JOBS } from '@/data/mockJobs';
 
 export default function JobApply() {
+  const applied = useJobIds('demo-submitted');
   const { slug } = useParams<{ slug: string }>();
 
   const job = useMemo(
@@ -60,7 +62,8 @@ export default function JobApply() {
               Job <span className="job-gradient">Application</span>
             </h1>
           </div>
-          <ApplyForm job={job} />
+          <p className="mb-5 text-sm text-slate-600">Demo only. Use sample details and a test file. Nothing is sent to a recruiter.</p>
+          <ApplyForm job={job} onSubmitted={() => applied.track(job.id)} />
         </div>
       </section>
     </main>
