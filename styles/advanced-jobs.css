@@ -1,0 +1,560 @@
+.advanced {
+  background: #f8fafc;
+  padding-bottom: 64px;
+  --blue: #145eb7;
+}
+.advanced .hero {
+  padding: 34px 0 27px;
+}
+.advanced .hero h1 {
+  font-size: clamp(36px, 4.2vw, 54px);
+  margin: 0;
+}
+.advanced .hero .adv-label {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.adv-label::before {
+  content: '';
+  width: 21px;
+  height: 2px;
+  background: currentColor;
+}
+.adv-box {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 8px 26px #11294706;
+}
+.adv-box > section {
+  padding: 22px 24px 0;
+  border-radius: 20px 20px 0 0;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  max-height: 70dvh;
+  overflow: auto;
+}
+.advanced .controls {
+  padding: 10px 0;
+}
+.advanced .searchbar {
+  box-shadow: none;
+  border-color: #dbe2eb;
+}
+.advanced .search-btn:hover {
+  background: var(--blue);
+}
+.adv-toolbar,
+.adv-tabs,
+.adv-controls,
+.adv-sort,
+.adv-actions,
+.adv-actions button,
+.sheet-top,
+.sheet-top button,
+.compare-btn,
+.adv-similar {
+  display: flex;
+  align-items: center;
+}
+.adv-toolbar,
+.adv-sort,
+.sheet-top,
+.adv-similar {
+  justify-content: space-between;
+}
+.adv-toolbar {
+  padding: 0 24px;
+  border-block: 1px solid var(--line);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.adv-tabs {
+  gap: 26px;
+}
+.adv-tabs button {
+  position: relative;
+  min-height: 57px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #526070;
+}
+.adv-tabs button:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+}
+.adv-tabs button[aria-pressed='true'],
+.adv-tabs button:hover,
+.advanced .role-save[aria-pressed='true'],
+.advanced .role-save:hover,
+.adv-actions button[aria-pressed='true'] {
+  color: var(--blue);
+}
+.adv-tabs button[aria-pressed='true']:after {
+  transform: scaleX(1);
+}
+.adv-tabs span {
+  font-size: 12px;
+  margin-left: 3px;
+  color: inherit;
+}
+.adv-controls,
+.adv-sort,
+.adv-note {
+  font-size: 13px;
+  color: #526070;
+}
+.adv-controls {
+  gap: 15px;
+}
+.compare-btn {
+  gap: 7px;
+  color: var(--blue);
+  font-weight: 500;
+  min-height: 44px;
+}
+.compare-btn:disabled {
+  color: #657383;
+  cursor: default;
+}
+.adv-grid {
+  display: grid;
+  grid-template-columns: 41% 59%;
+  height: clamp(560px, calc(100dvh - 240px), 840px);
+}
+.adv-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+}
+.adv-sort {
+  padding: 5px 22px;
+}
+.adv-list {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 2px 16px 16px;
+  scroll-padding: 8px;
+}
+.adv-list:focus-visible {
+  outline-offset: -3px;
+}
+.role-row {
+  position: relative;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.role-row:hover {
+  background: #f8fbff;
+  border-color: #accbf2;
+}
+.advanced .role-row.is-current {
+  background: #f2f7ff;
+  border-color: #5897e6;
+}
+.role-open {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 17px 18px;
+  border-radius: inherit;
+}
+.role-open strong {
+  display: block;
+  line-height: 1.35;
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  padding-right: 24px;
+  margin: 9px 0 6px;
+}
+.is-current strong,
+.is-current .role-industry {
+  color: #124f9f;
+}
+.role-industry,
+.role-meta,
+.role-compare,
+.role-save {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 7px;
+  color: #526070;
+}
+.role-industry {
+  padding-right: 34px;
+  font-size: 12px;
+}
+.role-industry svg {
+  flex-shrink: 0;
+}
+.role-save {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+}
+.role-pay {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 12px;
+  min-height: 21px;
+  padding-right: 85px;
+}
+.role-compare {
+  position: absolute;
+  bottom: 6px;
+  right: 15px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.role-compare input {
+  accent-color: var(--blue);
+  height: 15px;
+  width: 15px;
+}
+.role-compare:has(:disabled) {
+  opacity: 0.65;
+  cursor: default;
+}
+.adv-right {
+  padding: 0 6px 0 12px;
+}
+.advanced .adv-right .detail {
+  position: static;
+  height: 100%;
+  max-height: none;
+  padding: 26px clamp(16px, 2vw, 36px) 0;
+  scroll-padding-bottom: 95px;
+}
+.advanced .detail h2 {
+  font-size: clamp(25px, 2.35vw, 33px);
+  text-wrap: balance;
+}
+.advanced .detail-top {
+  align-items: center;
+  margin-bottom: 12px;
+}
+.advanced .posted,
+.advanced .detail-icon {
+  margin: 0;
+}
+.advanced .facts {
+  margin: 20px 0;
+}
+.adv-actions {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  gap: 12px;
+  margin-top: 18px;
+}
+.adv-actions button:not(.fdc-button),
+.sheet-top button {
+  font-size: 14px;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  gap: 6px;
+}
+.adv-actions .fdc-button {
+  margin-right: auto;
+}
+.adv-similar {
+  width: 100%;
+  text-align: left;
+  min-height: 46px;
+  font-size: 14px;
+  gap: 8px;
+  color: var(--blue);
+  border-top: 1px solid var(--line);
+}
+.adv-similar svg {
+  flex-shrink: 0;
+}
+.adv-note {
+  margin: 16px 4px;
+}
+.advanced dialog.adv-sheet {
+  margin: auto;
+  width: min(92vw, 740px);
+  height: fit-content;
+  max-height: 88dvh;
+  border-radius: 18px;
+  padding: 0 24px 24px;
+}
+.adv-sheet::backdrop {
+  background: #05132c66;
+}
+.sheet-top {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 2;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.sheet-top h2 {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.advanced dialog.adv-mobile {
+  padding: 0 18px 0;
+  scroll-padding-block: 78px 100px;
+}
+.adv-mobile .sheet-top {
+  color: var(--blue);
+}
+.adv-mobile .adv-actions {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+.comparison {
+  overflow: auto;
+}
+.comparison table {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+.comparison th,
+.comparison td {
+  min-width: 145px;
+  vertical-align: top;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.comparison th {
+  font-weight: 500;
+}
+.comparison th:first-child {
+  min-width: 100px;
+  color: #526070;
+}
+.adv-skeleton {
+  height: 144px;
+  margin: 12px;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #f1f5f9 35%, #f9fbff 50%, #f1f5f9 65%);
+  background-size: 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .adv-tabs button:after,
+  .role-row,
+  .role-save svg,
+  .advanced .search-btn {
+    transition:
+      transform 0.2s,
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .role-save[aria-pressed='true'] svg {
+    animation: adv-save 0.22s ease-out;
+  }
+  .adv-skeleton {
+    animation: adv-loading 1.2s infinite linear;
+  }
+}
+@keyframes adv-save {
+  50% {
+    transform: scale(1.22);
+  }
+}
+@keyframes adv-loading {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (max-width: 1000px) {
+  .adv-tabs {
+    gap: 16px;
+  }
+  .role-pay {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .adv-grid {
+    display: block;
+    height: auto;
+  }
+  .adv-left {
+    border: 0;
+  }
+  .adv-right {
+    display: none;
+  }
+  .adv-box > section {
+    padding: 12px 12px 0;
+    position: static;
+    max-height: none;
+  }
+  .adv-toolbar {
+    padding: 0 14px;
+    gap: 0;
+  }
+  .adv-tabs {
+    justify-content: space-between;
+    width: 100%;
+    gap: 4px;
+  }
+  .adv-tabs button {
+    font-size: 13px;
+    min-height: 48px;
+  }
+  .adv-controls {
+    width: 100%;
+    justify-content: flex-end;
+    border-top: 1px solid var(--line);
+  }
+  .adv-list {
+    overflow: visible;
+    padding: 0 10px 8px;
+  }
+  .adv-sort {
+    padding: 0 12px;
+    flex-wrap: wrap;
+  }
+  .advanced .adv-actions {
+    gap: 3px;
+  }
+  .advanced .adv-actions .fdc-button {
+    font-size: 14px;
+    padding: 12px 20px;
+  }
+  .advanced .controls {
+    gap: 2px;
+  }
+  .advanced .mode {
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+  .advanced .hero {
+    padding: 24px 0;
+  }
+  .advanced .searchbar {
+    border-radius: 10px;
+  }
+  .advanced .role-open {
+    padding: 14px;
+  }
+  .advanced .role-compare {
+    bottom: 3px;
+    right: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .adv-tabs button {
+    font-size: 12px;
+  }
+  .adv-tabs span {
+    display: block;
+  }
+  .advanced .adv-actions .fdc-button {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .adv-box > section {
+    padding: 8px;
+  }
+  .advanced .role-compare {
+    position: static;
+    padding-left: 14px;
+  }
+  .advanced .role-pay {
+    padding-right: 0;
+  }
+}
+.adv-box > section:has([aria-expanded='true']) {
+  position: relative;
+  max-height: none;
+}
+.adv-box > section:has([aria-expanded='true']) .searchbar {
+  margin-bottom: 6px;
+}
+.advanced .adv-right {
+  min-width: 0;
+  min-height: 0;
+}
+.advanced .adv-right .adv-actions {
+  border-radius: 0 0 14px 0;
+}
+.advanced .adv-sheet form {
+  overflow-wrap: normal;
+}
+@media (max-width: 800px) {
+  .adv-box > section {
+    display: contents;
+  }
+  .advanced .searchbar {
+    margin: 12px;
+  }
+  .advanced .controls {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: white;
+    padding: 6px 12px;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .advanced .filter-panel {
+    margin: 10px;
+  }
+  .adv-toolbar {
+    border-top: none;
+  }
+  .adv-list .role-row {
+    scroll-margin-top: 110px;
+  }
+}
+@media (max-width: 640px) {
+  .advanced .controls {
+    position: static;
+  }
+  .advanced .searchbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: white;
+  }
+  .advanced .searchbar:focus-within {
+    position: static;
+  }
+  .advanced .adv-box {
+    scroll-margin-top: 8px;
+  }
+  .adv-list .role-row {
+    scroll-margin-top: 180px;
+  }
+  .advanced .adv-sheet {
+    padding-inline: 15px;
+  }
+}

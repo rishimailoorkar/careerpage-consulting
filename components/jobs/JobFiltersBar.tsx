@@ -15,6 +15,8 @@ interface JobFiltersBarProps {
   availableSkills: string[];
   onChange: (next: JobFilters) => void;
   sorted: boolean;
+  extraFilters?: React.ReactNode;
+  extraCount?: number;
   onReset: () => void;
 }
 
@@ -33,11 +35,13 @@ export default function JobFiltersBar({
   availableSkills,
   onChange,
   sorted,
+  extraFilters,
+  extraCount = 0,
   onReset,
 }: JobFiltersBarProps) {
   const [expanded, setExpanded] = useState(false);
 
-  const advancedCount = countActiveAdvancedFilters(filters);
+  const advancedCount = countActiveAdvancedFilters(filters) + extraCount;
   const hasAnyFilter =
     Boolean(filters.query || filters.location || filters.workMode) || advancedCount > 0;
 
@@ -62,7 +66,9 @@ export default function JobFiltersBar({
           event.preventDefault();
           const results = document.getElementById('jobs-count');
           results?.focus({ preventScroll: true });
-          results?.scrollIntoView({ block: 'start' });
+          (extraFilters ? results?.closest('.adv-box') : results)?.scrollIntoView({
+            block: 'start',
+          });
         }}
       >
         <label className="field">
@@ -177,6 +183,7 @@ export default function JobFiltersBar({
             ))}
           </select>
         </label>
+        {extraFilters}
         <details className="col-span-full">
           <summary className="cursor-pointer py-3 text-sm font-medium">
             Skills {filters.skills.length > 0 && '(' + filters.skills.length + ')'}

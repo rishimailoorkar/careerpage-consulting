@@ -20,7 +20,7 @@ interface JobCardProps {
   onSelect: () => void;
 }
 
-const DEPARTMENT_ICONS: Record<DepartmentVertical, Icon> = {
+export const DEPARTMENT_ICONS: Record<DepartmentVertical, Icon> = {
   'BFSI & Fintech': Bank,
   'Engineering & Manufacturing': Factory,
   'KPO & Data Analytics': ChartLineUp,
@@ -61,7 +61,15 @@ export default function JobCard({ job, selected, onSelect }: JobCardProps) {
   );
 }
 
-export function JobPreview({ job }: { job: JobListing }) {
+export function JobPreview({
+  job,
+  actions,
+  children,
+}: {
+  job: JobListing;
+  actions?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
   const [copy, setCopy] = useState('Copy title');
   const Icon = DEPARTMENT_ICONS[job.department];
   const path = '/jobs/' + job.slug;
@@ -113,25 +121,27 @@ export function JobPreview({ job }: { job: JobListing }) {
           ))}
         </div>
       </div>
-      <div className="action-row">
-        <Link className="apply" to={path + '/apply'}>
-          Apply for this role <ArrowUpRight size={17} />
-        </Link>
-        <button
-          className="copy"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(job.title);
-              setCopy('Copied');
-            } catch {
-              setCopy('Copy failed');
-            }
-          }}
-        >
-          <Copy aria-hidden="true" />
-          <span aria-live="polite">{copy}</span>
-        </button>
-      </div>
+      {!actions && (
+        <div className="action-row">
+          <Link className="apply" to={path + '/apply'}>
+            Apply for this role <ArrowUpRight size={17} />
+          </Link>
+          <button
+            className="copy"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(job.title);
+                setCopy('Copied');
+              } catch {
+                setCopy('Copy failed');
+              }
+            }}
+          >
+            <Copy aria-hidden="true" />
+            <span aria-live="polite">{copy}</span>
+          </button>
+        </div>
+      )}
       <div className="mt-6 text-sm leading-relaxed">
         {(
           [
@@ -159,6 +169,8 @@ export function JobPreview({ job }: { job: JobListing }) {
           View full job details →
         </Link>
       </div>
+      {children}
+      {actions}
     </article>
   );
 }

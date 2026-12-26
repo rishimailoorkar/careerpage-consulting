@@ -1,3 +1,4 @@
+import AdvancedJobs from '@/pages/AdvancedJobs';
 import About from '@/pages/About';
 import { type ReactNode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -82,6 +83,7 @@ function App() {
     <BrowserRouter>
       <ScrollAndRouteBridge />
       <Routes>
+        <Route path="/jobs/advanced" element={<PageShell><AdvancedJobs /></PageShell>} />
         <Route
           path="/"
           element={

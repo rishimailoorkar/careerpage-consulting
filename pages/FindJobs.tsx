@@ -22,7 +22,7 @@ import type {
 
 const PAGE_BATCH_SIZE = 8;
 
-function filtersFromSearchParams(params: URLSearchParams): JobFilters {
+export function filtersFromSearchParams(params: URLSearchParams): JobFilters {
   const skillsRaw = params.get('skills');
   return {
     query: params.get('q') ?? '',
@@ -35,7 +35,7 @@ function filtersFromSearchParams(params: URLSearchParams): JobFilters {
   };
 }
 
-function toSearchParams(filters: JobFilters): URLSearchParams {
+export function toSearchParams(filters: JobFilters): URLSearchParams {
   const params = new URLSearchParams();
   if (filters.query.trim()) params.set('q', filters.query);
   if (filters.location.trim()) params.set('location', filters.location);
